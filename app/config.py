@@ -25,8 +25,8 @@ class Settings(BaseSettings):
     embedding_dim: int = 384
 
     # Retrieval
-    top_k_dense: int = 5
-    top_k_sparse: int = 5
+    top_k_dense: int = 10
+    top_k_sparse: int = 10
     top_k_final: int = 3
 
     # Chunking
