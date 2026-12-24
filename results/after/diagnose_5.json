@@ -1,0 +1,381 @@
+{
+  "question_num": 5,
+  "label": "good",
+  "question": "What is cosine similarity and why is it used for embeddings?",
+  "top_raw_dense_score": 0.772967,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 6,
+      "source": "03_vector_embeddings.md",
+      "score": 0.772967,
+      "word_count": 65,
+      "token_count": 112,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalise"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "score": 0.74722,
+      "word_count": 31,
+      "token_count": 68,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nThe most common similarity metric for text embeddings is **cosine similarity**: ```\ncosine_similarity(A, B) = (A · B) / (|A| × |B|)\n```"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.745395,
+      "word_count": 54,
+      "token_count": 100,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\n``` cosine_similarity(A, B) = (A · B) / (|A| × |B|) ``` Cosine similarity measures the angle between two vectors, not their magnitude. It ra"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "score": 0.737043,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 3,
+      "source": "03_vector_embeddings.md",
+      "score": 0.626407,
+      "word_count": 58,
+      "token_count": 107,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nModern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entir"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 0.604572,
+      "word_count": 87,
+      "token_count": 140,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 8,
+      "source": "03_vector_embeddings.md",
+      "score": 0.567921,
+      "word_count": 53,
+      "token_count": 77,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search)\nOther similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP beca"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 0.566216,
+      "word_count": 90,
+      "token_count": 159,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nFor text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry o"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 0,
+      "source": "03_vector_embeddings.md",
+      "score": 0.563681,
+      "word_count": 46,
+      "token_count": 71,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 9,
+      "source": "03_vector_embeddings.md",
+      "score": 0.406748,
+      "word_count": 72,
+      "token_count": 110,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\nFAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides "
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "score": 15.918158,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "03_vector_embeddings.md",
+      "score": 13.964965,
+      "word_count": 65,
+      "token_count": 112,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalise"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 8,
+      "source": "03_vector_embeddings.md",
+      "score": 13.107862,
+      "word_count": 53,
+      "token_count": 77,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search)\nOther similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP beca"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 0,
+      "source": "03_vector_embeddings.md",
+      "score": 10.816313,
+      "word_count": 46,
+      "token_count": 71,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "score": 10.737661,
+      "word_count": 31,
+      "token_count": 68,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nThe most common similarity metric for text embeddings is **cosine similarity**: ```\ncosine_similarity(A, B) = (A · B) / (|A| × |B|)\n```"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 10.483506,
+      "word_count": 54,
+      "token_count": 100,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\n``` cosine_similarity(A, B) = (A · B) / (|A| × |B|) ``` Cosine similarity measures the angle between two vectors, not their magnitude. It ra"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 10.169857,
+      "word_count": 87,
+      "token_count": 140,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 9.847984,
+      "word_count": 90,
+      "token_count": 159,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nFor text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry o"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 9,
+      "source": "03_vector_embeddings.md",
+      "score": 9.830492,
+      "word_count": 72,
+      "token_count": 110,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\nFAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides "
+    },
+    {
+      "rank": 10,
+      "chunk_id": 3,
+      "source": "03_vector_embeddings.md",
+      "score": 9.653282,
+      "word_count": 58,
+      "token_count": 107,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nModern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entir"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 6,
+      "source": "03_vector_embeddings.md",
+      "score": 1.0,
+      "word_count": 65,
+      "token_count": 112,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalise"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "score": 0.984502,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "score": 0.968981,
+      "word_count": 31,
+      "token_count": 68,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nThe most common similarity metric for text embeddings is **cosine similarity**: ```\ncosine_similarity(A, B) = (A · B) / (|A| × |B|)\n```"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.488063,
+      "word_count": 54,
+      "token_count": 100,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\n``` cosine_similarity(A, B) = (A · B) / (|A| × |B|) ``` Cosine similarity measures the angle between two vectors, not their magnitude. It ra"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 8,
+      "source": "03_vector_embeddings.md",
+      "score": 0.488063,
+      "word_count": 53,
+      "token_count": 77,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search)\nOther similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP beca"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 0,
+      "source": "03_vector_embeddings.md",
+      "score": 0.480437,
+      "word_count": 46,
+      "token_count": 71,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 3,
+      "source": "03_vector_embeddings.md",
+      "score": 0.473046,
+      "word_count": 58,
+      "token_count": 107,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nModern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entir"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 6,
+      "source": "03_vector_embeddings.md",
+      "score": 1.0,
+      "word_count": 65,
+      "token_count": 112,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalise"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "score": 0.984502,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "score": 0.968981,
+      "word_count": 31,
+      "token_count": 68,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nThe most common similarity metric for text embeddings is **cosine similarity**: ```\ncosine_similarity(A, B) = (A · B) / (|A| × |B|)\n```"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.953941,
+      "word_count": 54,
+      "token_count": 100,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\n``` cosine_similarity(A, B) = (A · B) / (|A| × |B|) ``` Cosine similarity measures the angle between two vectors, not their magnitude. It ra"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 8,
+      "source": "03_vector_embeddings.md",
+      "score": 0.946988,
+      "word_count": 53,
+      "token_count": 77,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search)\nOther similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP beca"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 0,
+      "source": "03_vector_embeddings.md",
+      "score": 0.92606,
+      "word_count": 46,
+      "token_count": 71,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 0.924803,
+      "word_count": 87,
+      "token_count": 140,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 3,
+      "source": "03_vector_embeddings.md",
+      "score": 0.912302,
+      "word_count": 58,
+      "token_count": 107,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nModern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entir"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 0.904352,
+      "word_count": 90,
+      "token_count": 159,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nFor text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry o"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 9,
+      "source": "03_vector_embeddings.md",
+      "score": 0.884879,
+      "word_count": 72,
+      "token_count": 110,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\nFAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides "
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 6,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 65,
+      "token_count": 112,
+      "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot product, enabling extremely efficient computation. In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements."
+    },
+    {
+      "rank": 2,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 0.984502,
+      "word_count": 50,
+      "token_count": 86,
+      "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant."
+    },
+    {
+      "rank": 3,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 0.968981,
+      "word_count": 31,
+      "token_count": 68,
+      "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nThe most common similarity metric for text embeddings is **cosine similarity**: ```\ncosine_similarity(A, B) = (A · B) / (|A| × |B|)\n```"
+    }
+  ],
+  "answer": "Cosine similarity measures the angle between two vectors, ranging from -1 (opposite) to +1 (identical). It is used for embeddings because it is scale-invariant, making it particularly effective for natural language processing (NLP). In practice, embeddings are L2-normalised before indexing, allowing dot product search to equal cosine search, which enhances computational efficiency (Source: 03_vector_embeddings.md).",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "smart",
+  "rejected": false
+}

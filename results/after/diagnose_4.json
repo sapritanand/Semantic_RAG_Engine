@@ -1,0 +1,390 @@
+{
+  "question_num": 4,
+  "label": "good",
+  "question": "How does the self-attention mechanism work?",
+  "top_raw_dense_score": 0.502389,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.502389,
+      "word_count": 92,
+      "token_count": 125,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nthe dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.493806,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.377404,
+      "word_count": 78,
+      "token_count": 106,
+      "preview_200": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by V"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 9,
+      "source": "04_prompt_engineering.md",
+      "score": 0.346303,
+      "word_count": 52,
+      "token_count": 91,
+      "preview_200": "Prompt Engineering > Zero-shot, One-shot, and Few-shot Prompting\n**Few-shot:** Provide 2–10 examples. Each example costs tokens but significantly improves performance on complex or format-specific tas"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.339826,
+      "word_count": 93,
+      "token_count": 145,
+      "preview_200": "Transformer Architecture and Large Language Models > Positional Encoding\nMulti-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g.,"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 10,
+      "source": "04_prompt_engineering.md",
+      "score": 0.334863,
+      "word_count": 66,
+      "token_count": 108,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 12,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.333701,
+      "word_count": 100,
+      "token_count": 155,
+      "preview_200": "Transformer Architecture and Large Language Models > Emergent Capabilities\nnumber of tokens the model can process in a single forward pass. Standard Transformers have O(n²) attention complexity, makin"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 15,
+      "source": "04_prompt_engineering.md",
+      "score": 0.318846,
+      "word_count": 59,
+      "token_count": 103,
+      "preview_200": "Prompt Engineering > System Prompts\n**ReAct:** Combines reasoning (Thought) with action (Act) steps. The model interleaves reasoning steps with tool calls (search, calculator, code execution). Used in"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 9,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.311932,
+      "word_count": 92,
+      "token_count": 160,
+      "preview_200": "Transformer Architecture and Large Language Models > Pre-training and Fine-tuning\n**Pre-training:** The model is trained on a large, diverse corpus (Common Crawl, books, code, Wikipedia). This teaches"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.302325,
+      "word_count": 106,
+      "token_count": 161,
+      "preview_200": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nNeed\" by Vaswani et al. It replaced recurrent neural networks (RNNs) and LSTMs as the dominant architecture f"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 9.112663,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 3,
+      "source": "01_transformers_and_llms.md",
+      "score": 8.629494,
+      "word_count": 92,
+      "token_count": 125,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nthe dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These "
+    },
+    {
+      "rank": 3,
+      "chunk_id": 12,
+      "source": "04_prompt_engineering.md",
+      "score": 6.890214,
+      "word_count": 69,
+      "token_count": 93,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nExample: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 bal"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 11,
+      "source": "04_prompt_engineering.md",
+      "score": 5.760589,
+      "word_count": 88,
+      "token_count": 133,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot C"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.198342,
+      "word_count": 95,
+      "token_count": 166,
+      "preview_200": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MMLU (Massive Multitask Language Understanding)\naccurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Re"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 1,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.014799,
+      "word_count": 112,
+      "token_count": 183,
+      "preview_200": "LLM Evaluation and Benchmarks > Why LLM Evaluation is Hard\nEvaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accura"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 0,
+      "source": "04_prompt_engineering.md",
+      "score": 5.007748,
+      "word_count": 50,
+      "token_count": 64,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 12,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 4.734101,
+      "word_count": 59,
+      "token_count": 85,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by "
+    },
+    {
+      "rank": 9,
+      "chunk_id": 1,
+      "source": "04_prompt_engineering.md",
+      "score": 4.295217,
+      "word_count": 76,
+      "token_count": 96,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 4.164637,
+      "word_count": 61,
+      "token_count": 92,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discu"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 92,
+      "token_count": 125,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nthe dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.488063,
+      "word_count": 78,
+      "token_count": 106,
+      "preview_200": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by V"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 12,
+      "source": "04_prompt_engineering.md",
+      "score": 0.488063,
+      "word_count": 69,
+      "token_count": 93,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nExample: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 bal"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 9,
+      "source": "04_prompt_engineering.md",
+      "score": 0.480437,
+      "word_count": 52,
+      "token_count": 91,
+      "preview_200": "Prompt Engineering > Zero-shot, One-shot, and Few-shot Prompting\n**Few-shot:** Provide 2–10 examples. Each example costs tokens but significantly improves performance on complex or format-specific tas"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 11,
+      "source": "04_prompt_engineering.md",
+      "score": 0.480437,
+      "word_count": 88,
+      "token_count": 133,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot C"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.473046,
+      "word_count": 93,
+      "token_count": 145,
+      "preview_200": "Transformer Architecture and Large Language Models > Positional Encoding\nMulti-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g.,"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.473046,
+      "word_count": 95,
+      "token_count": 166,
+      "preview_200": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MMLU (Massive Multitask Language Understanding)\naccurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Re"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 92,
+      "token_count": 125,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nthe dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.488063,
+      "word_count": 78,
+      "token_count": 106,
+      "preview_200": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by V"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 12,
+      "source": "04_prompt_engineering.md",
+      "score": 0.488063,
+      "word_count": 69,
+      "token_count": 93,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nExample: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 bal"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 9,
+      "source": "04_prompt_engineering.md",
+      "score": 0.480437,
+      "word_count": 52,
+      "token_count": 91,
+      "preview_200": "Prompt Engineering > Zero-shot, One-shot, and Few-shot Prompting\n**Few-shot:** Provide 2–10 examples. Each example costs tokens but significantly improves performance on complex or format-specific tas"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 11,
+      "source": "04_prompt_engineering.md",
+      "score": 0.480437,
+      "word_count": 88,
+      "token_count": 133,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot C"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.473046,
+      "word_count": 93,
+      "token_count": 145,
+      "preview_200": "Transformer Architecture and Large Language Models > Positional Encoding\nMulti-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g.,"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.473046,
+      "word_count": 95,
+      "token_count": 166,
+      "preview_200": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MMLU (Massive Multitask Language Understanding)\naccurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Re"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 10,
+      "source": "04_prompt_engineering.md",
+      "score": 0.465878,
+      "word_count": 66,
+      "token_count": 108,
+      "preview_200": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 1,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.465878,
+      "word_count": 112,
+      "token_count": 183,
+      "preview_200": "LLM Evaluation and Benchmarks > Why LLM Evaluation is Hard\nEvaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accura"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 92,
+      "token_count": 125,
+      "full_text": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nthe dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows the model to capture long-range dependencies without the vanishing gradient problems of RNNs. Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g., syntactic relationships, coreference, semantic similarity). The outputs of all heads are concatenated and projected."
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 126,
+      "token_count": 184,
+      "full_text": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representations) and a **decoder** (which generates the output sequence). Models like BERT use only the encoder, while GPT-style models use only the decoder. Models like T5 use both. Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows the model to capture long-range dependencies without the vanishing gradient problems of RNNs."
+    },
+    {
+      "rank": 3,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.488063,
+      "word_count": 78,
+      "token_count": 106,
+      "full_text": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural networks (RNNs) and LSTMs as the dominant architecture for sequence modelling tasks. The core innovation is the **self-attention mechanism**, which allows each token in a sequence to attend to every other token simultaneously, rather than processing tokens one at a time."
+    }
+  ],
+  "answer": "The self-attention mechanism computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is calculated as the dot product of Q and K, scaled by the square root of the key dimension, and then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors, enabling the model to capture long-range dependencies without the vanishing gradient problems of RNNs. Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input. The outputs of all heads are concatenated and projected (Source: 01_transformers_and_llms.md).",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}

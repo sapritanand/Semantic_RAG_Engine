@@ -1,0 +1,45 @@
+{
+  "inspected_chunks_01_transformers": [
+    {
+      "chunk_id": 12,
+      "source": "01_transformers_and_llms.md",
+      "word_count": 100,
+      "token_count": 155,
+      "char_count": 792,
+      "exceeds_max_seq_length": false,
+      "full_text": "Transformer Architecture and Large Language Models > Emergent Capabilities\nnumber of tokens the model can process in a single forward pass. Standard Transformers have O(n²) attention complexity, making very long contexts expensive. Modern techniques like sliding window attention (Mistral), ring attention, and linear attention approximations extend context length efficiently. GPT-4 Turbo supports 128k tokens; Claude 3.5 supports 200k tokens. At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically."
+    },
+    {
+      "chunk_id": 13,
+      "source": "01_transformers_and_llms.md",
+      "word_count": 134,
+      "token_count": 221,
+      "char_count": 1037,
+      "exceeds_max_seq_length": false,
+      "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
+    }
+  ],
+  "distribution": {
+    "total_chunks": 134,
+    "model_max_seq_length": 256,
+    "token_min": 52,
+    "token_max": 242,
+    "token_mean": 112.75,
+    "token_median_p50": 104.5,
+    "token_p90": 166,
+    "token_p95": 184,
+    "word_min": 27,
+    "word_max": 134,
+    "word_mean": 66.15,
+    "exceeding_max_seq_length_count": 0,
+    "exceeding_max_seq_length_pct": 0.0,
+    "buckets": {
+      "<=64": 12,
+      "65-128": 81,
+      "129-192": 37,
+      "193-256": 4,
+      ">256": 0
+    },
+    "exceeding_chunks": []
+  }
+}
