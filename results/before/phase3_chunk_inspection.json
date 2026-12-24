@@ -1,0 +1,54 @@
+{
+  "inspected_chunks_01_transformers": [
+    {
+      "chunk_id": 21,
+      "source": "01_transformers_and_llms.md",
+      "word_count": 44,
+      "token_count": 73,
+      "char_count": 372,
+      "exceeds_max_seq_length": false,
+      "full_text": "## Emergent Capabilities At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically."
+    },
+    {
+      "chunk_id": 22,
+      "source": "01_transformers_and_llms.md",
+      "word_count": 45,
+      "token_count": 74,
+      "char_count": 370,
+      "exceeds_max_seq_length": false,
+      "full_text": "At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. ## Limitations of LLMs"
+    },
+    {
+      "chunk_id": 23,
+      "source": "01_transformers_and_llms.md",
+      "word_count": 87,
+      "token_count": 149,
+      "char_count": 639,
+      "exceeds_max_seq_length": false,
+      "full_text": "## Limitations of LLMs - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
+    }
+  ],
+  "distribution": {
+    "total_chunks": 185,
+    "model_max_seq_length": 256,
+    "token_min": 5,
+    "token_max": 191,
+    "token_mean": 77.72,
+    "token_median_p50": 73,
+    "token_p90": 133,
+    "token_p95": 145,
+    "word_min": 3,
+    "word_max": 106,
+    "word_mean": 44.45,
+    "exceeding_max_seq_length_count": 0,
+    "exceeding_max_seq_length_pct": 0.0,
+    "buckets": {
+      "<=64": 76,
+      "65-128": 88,
+      "129-192": 21,
+      "193-256": 0,
+      ">256": 0
+    },
+    "exceeding_chunks": []
+  }
+}

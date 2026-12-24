@@ -1,0 +1,390 @@
+{
+  "question_num": 3,
+  "label": "weak",
+  "question": "What is FAISS and what index type is best for small corpora?",
+  "top_raw_dense_score": 0.58066,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 18,
+      "source": "03_vector_embeddings.md",
+      "score": 0.58066,
+      "word_count": 34,
+      "token_count": 64,
+      "preview_200": "**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined wit"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 17,
+      "source": "03_vector_embeddings.md",
+      "score": 0.551288,
+      "word_count": 56,
+      "token_count": 102,
+      "preview_200": "**IndexHNSW (Hierarchical Navigable Small World)** - Graph-based approximate nearest neighbour - Excellent recall-speed tradeoff - Memory-resident, no disk requirement - Best for real-time serving at "
+    },
+    {
+      "rank": 3,
+      "chunk_id": 13,
+      "source": "03_vector_embeddings.md",
+      "score": 0.516434,
+      "word_count": 26,
+      "token_count": 38,
+      "preview_200": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 14,
+      "source": "03_vector_embeddings.md",
+      "score": 0.512842,
+      "word_count": 38,
+      "token_count": 64,
+      "preview_200": "### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 12,
+      "source": "03_vector_embeddings.md",
+      "score": 0.495218,
+      "word_count": 29,
+      "token_count": 43,
+      "preview_200": "## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 24,
+      "source": "03_vector_embeddings.md",
+      "score": 0.484201,
+      "word_count": 72,
+      "token_count": 119,
+      "preview_200": "Where: - `f(qi, D)` = frequency of term qi in document D - `|D|` = document length - `avgdl` = average document length in corpus - `k1` ≈ 1.2–2.0 (term frequency saturation) - `b` ≈ 0.75 (length norma"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 19,
+      "source": "03_vector_embeddings.md",
+      "score": 0.465606,
+      "word_count": 30,
+      "token_count": 84,
+      "preview_200": "### Choosing an Index For < 10k chunks: `IndexFlatIP` (exact, fast enough)\nFor 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20\nFor > 1M chunks or memory-constrained: `IndexIVFPQ`\nFor la"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 20,
+      "source": "03_vector_embeddings.md",
+      "score": 0.460822,
+      "word_count": 31,
+      "token_count": 88,
+      "preview_200": "For < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks or memory-constrained: `IndexIVFPQ` For latency-critical serving"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 15,
+      "source": "03_vector_embeddings.md",
+      "score": 0.450918,
+      "word_count": 77,
+      "token_count": 139,
+      "preview_200": "**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, no approximation - Scales to ~1M vectors on CPU comfortably - Used when the knowledge base is s"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 7,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.445613,
+      "word_count": 106,
+      "token_count": 191,
+      "preview_200": "### 1. Indexing (Offline) Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is upd"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 13,
+      "source": "03_vector_embeddings.md",
+      "score": 10.328342,
+      "word_count": 26,
+      "token_count": 38,
+      "preview_200": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 12,
+      "source": "03_vector_embeddings.md",
+      "score": 10.152856,
+      "word_count": 29,
+      "token_count": 43,
+      "preview_200": "## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 10,
+      "source": "03_vector_embeddings.md",
+      "score": 9.854997,
+      "word_count": 42,
+      "token_count": 73,
+      "preview_200": "In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Eu"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 8.32434,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 8.024864,
+      "word_count": 11,
+      "token_count": 21,
+      "preview_200": "# Vector Embeddings and Similarity Search ## What are Vector Embeddings?"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 22,
+      "source": "04_prompt_engineering.md",
+      "score": 7.900574,
+      "word_count": 71,
+      "token_count": 104,
+      "preview_200": "In instruction-tuned LLMs (Claude, GPT-4, Gemini), a **system prompt** sets persistent context, role, and constraints for the entire conversation. System prompts are processed before user messages and"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 9,
+      "source": "03_vector_embeddings.md",
+      "score": 7.487684,
+      "word_count": 57,
+      "token_count": 99,
+      "preview_200": "Cosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot pr"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 1,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 7.378499,
+      "word_count": 8,
+      "token_count": 16,
+      "preview_200": "# Retrieval-Augmented Generation (RAG) ## What is RAG?"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 1,
+      "source": "04_prompt_engineering.md",
+      "score": 7.378499,
+      "word_count": 8,
+      "token_count": 12,
+      "preview_200": "# Prompt Engineering ## What is Prompt Engineering?"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 14,
+      "source": "03_vector_embeddings.md",
+      "score": 6.90942,
+      "word_count": 38,
+      "token_count": 64,
+      "preview_200": "### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 13,
+      "source": "03_vector_embeddings.md",
+      "score": 1.0,
+      "word_count": 26,
+      "token_count": 38,
+      "preview_200": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 12,
+      "source": "03_vector_embeddings.md",
+      "score": 0.976669,
+      "word_count": 29,
+      "token_count": 43,
+      "preview_200": "## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 18,
+      "source": "03_vector_embeddings.md",
+      "score": 0.508065,
+      "word_count": 34,
+      "token_count": 64,
+      "preview_200": "**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined wit"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 17,
+      "source": "03_vector_embeddings.md",
+      "score": 0.49987,
+      "word_count": 56,
+      "token_count": 102,
+      "preview_200": "**IndexHNSW (Hierarchical Navigable Small World)** - Graph-based approximate nearest neighbour - Excellent recall-speed tradeoff - Memory-resident, no disk requirement - Best for real-time serving at "
+    },
+    {
+      "rank": 5,
+      "chunk_id": 10,
+      "source": "03_vector_embeddings.md",
+      "score": 0.491935,
+      "word_count": 42,
+      "token_count": 73,
+      "preview_200": "In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Eu"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 14,
+      "source": "03_vector_embeddings.md",
+      "score": 0.484249,
+      "word_count": 38,
+      "token_count": 64,
+      "preview_200": "### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.484249,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 0.476799,
+      "word_count": 11,
+      "token_count": 21,
+      "preview_200": "# Vector Embeddings and Similarity Search ## What are Vector Embeddings?"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 13,
+      "source": "03_vector_embeddings.md",
+      "score": 1.0,
+      "word_count": 26,
+      "token_count": 38,
+      "preview_200": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 12,
+      "source": "03_vector_embeddings.md",
+      "score": 0.976669,
+      "word_count": 29,
+      "token_count": 43,
+      "preview_200": "## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 14,
+      "source": "03_vector_embeddings.md",
+      "score": 0.926991,
+      "word_count": 38,
+      "token_count": 64,
+      "preview_200": "### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 18,
+      "source": "03_vector_embeddings.md",
+      "score": 0.508065,
+      "word_count": 34,
+      "token_count": 64,
+      "preview_200": "**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined wit"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 17,
+      "source": "03_vector_embeddings.md",
+      "score": 0.49987,
+      "word_count": 56,
+      "token_count": 102,
+      "preview_200": "**IndexHNSW (Hierarchical Navigable Small World)** - Graph-based approximate nearest neighbour - Excellent recall-speed tradeoff - Memory-resident, no disk requirement - Best for real-time serving at "
+    },
+    {
+      "rank": 6,
+      "chunk_id": 10,
+      "source": "03_vector_embeddings.md",
+      "score": 0.491935,
+      "word_count": 42,
+      "token_count": 73,
+      "preview_200": "In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Eu"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.484249,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 0.476799,
+      "word_count": 11,
+      "token_count": 21,
+      "preview_200": "# Vector Embeddings and Similarity Search ## What are Vector Embeddings?"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 24,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 72,
+      "token_count": 119,
+      "preview_200": "Where: - `f(qi, D)` = frequency of term qi in document D - `|D|` = document length - `avgdl` = average document length in corpus - `k1` ≈ 1.2–2.0 (term frequency saturation) - `b` ≈ 0.75 (length norma"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 22,
+      "source": "04_prompt_engineering.md",
+      "score": 0.469575,
+      "word_count": 71,
+      "token_count": 104,
+      "preview_200": "In instruction-tuned LLMs (Claude, GPT-4, Gemini), a **system prompt** sets persistent context, role, and constraints for the entire conversation. System prompts are processed before user messages and"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 13,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 26,
+      "token_count": 38,
+      "full_text": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 12,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 0.976669,
+      "word_count": 29,
+      "token_count": 43,
+      "full_text": "## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs:"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 18,
+      "source": "03_vector_embeddings.md",
+      "norm_rrf_score": 0.508065,
+      "word_count": 34,
+      "token_count": 64,
+      "full_text": "**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined with IVF: IndexIVFPQ ### Choosing an Index"
+    }
+  ],
+  "answer": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs. The context does not specify which index type is best for small corpora. \n\nI don't have information about that in my knowledge base.",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}

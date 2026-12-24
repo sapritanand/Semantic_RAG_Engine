@@ -1,0 +1,228 @@
+{
+  "Q2": {
+    "Hallucination": [
+      {
+        "global_index": 13,
+        "chunk_id": 13,
+        "source": "01_transformers_and_llms.md",
+        "word_count": 134,
+        "token_count": 221,
+        "dense_rank_top50": 6,
+        "bm25_rank_top50": 5,
+        "fused_rank_top50": 3,
+        "fused_rank_production": 3,
+        "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
+      },
+      {
+        "global_index": 15,
+        "chunk_id": 1,
+        "source": "02_retrieval_augmented_generation.md",
+        "word_count": 91,
+        "token_count": 145,
+        "dense_rank_top50": 37,
+        "bm25_rank_top50": 49,
+        "fused_rank_top50": 30,
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "Retrieval-Augmented Generation (RAG) > What is RAG?\nRetrieval-Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and injecting them into the model's context at inference time. It was introduced in the 2020 paper \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis et al. RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable."
+      },
+      {
+        "global_index": 16,
+        "chunk_id": 2,
+        "source": "02_retrieval_augmented_generation.md",
+        "word_count": 52,
+        "token_count": 85,
+        "dense_rank_top50": 33,
+        "bm25_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_top50": 48,
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable. A typical RAG pipeline has three phases:"
+      },
+      {
+        "global_index": 37,
+        "chunk_id": 23,
+        "source": "02_retrieval_augmented_generation.md",
+        "word_count": 94,
+        "token_count": 162,
+        "dense_rank_top50": 38,
+        "bm25_rank_top50": 32,
+        "fused_rank_top50": 28,
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "Retrieval-Augmented Generation (RAG) > RAG vs Fine-tuning\n**Self-RAG:** The LLM decides whether to retrieve at all, what to retrieve, and whether retrieved content is relevant. More compute-intensive but reduces unnecessary retrieval. | Aspect | RAG | Fine-tuning |\n|--------|-----|-------------|\n| Knowledge update | Instant (update index) | Requires retraining |\n| Cost | Retrieval + inference | Large training cost |\n| Hallucination | Lower (grounded) | Can still hallucinate |\n| Factual precision | High (citable sources) | Depends on training data |\n| Generalisation | Limited to KB | Better generalisation |"
+      },
+      {
+        "global_index": 38,
+        "chunk_id": 24,
+        "source": "02_retrieval_augmented_generation.md",
+        "word_count": 73,
+        "token_count": 104,
+        "dense_rank_top50": "ABSENT_FROM_TOP_50",
+        "bm25_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "Retrieval-Augmented Generation (RAG) > RAG vs Fine-tuning\n(update index) | Requires retraining | | Cost | Retrieval + inference | Large training cost | | Hallucination | Lower (grounded) | Can still hallucinate | | Factual precision | High (citable sources) | Depends on training data | | Generalisation | Limited to KB | Better generalisation | For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning."
+      },
+      {
+        "global_index": 39,
+        "chunk_id": 25,
+        "source": "02_retrieval_augmented_generation.md",
+        "word_count": 115,
+        "token_count": 184,
+        "dense_rank_top50": 23,
+        "bm25_rank_top50": 33,
+        "fused_rank_top50": 23,
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "Retrieval-Augmented Generation (RAG) > Common RAG Failure Modes\nFor domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. - **Retrieval failure:** The correct chunk is not retrieved (low recall). Causes: poor embedding model, bad chunking, query-document vocabulary mismatch.\n- **Context dilution:** Retrieved chunks are relevant but the LLM ignores them in favour of parametric knowledge.\n- **Faithfulness failure:** The LLM generates content not supported by retrieved chunks (hallucination despite RAG).\n- **Lost in the middle:** LLMs attend poorly to information in the middle of long context windows. Keep the most relevant chunk first.\n- **Chunk boundary issues:** Key information split across two chunks; neither chunk alone answers the query."
+      },
+      {
+        "global_index": 114,
+        "chunk_id": 11,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "word_count": 58,
+        "token_count": 83,
+        "dense_rank_top50": "ABSENT_FROM_TOP_50",
+        "bm25_rank_top50": 40,
+        "fused_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks."
+      },
+      {
+        "global_index": 115,
+        "chunk_id": 12,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "word_count": 59,
+        "token_count": 85,
+        "dense_rank_top50": "ABSENT_FROM_TOP_50",
+        "bm25_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks. **Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context."
+      },
+      {
+        "global_index": 118,
+        "chunk_id": 15,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "word_count": 64,
+        "token_count": 100,
+        "dense_rank_top50": "ABSENT_FROM_TOP_50",
+        "bm25_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Hallucination Detection\n**Faithfulness computation:** 1. Break the generated answer into claims (e.g., using an LLM) 2. For each claim, check if it can be inferred from the retrieved context 3. Faithfulness = (supported claims) / (total claims) Hallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems:"
+      },
+      {
+        "global_index": 119,
+        "chunk_id": 16,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "word_count": 50,
+        "token_count": 86,
+        "dense_rank_top50": 49,
+        "bm25_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_top50": "ABSENT_FROM_TOP_50",
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Hallucination Detection\nHallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems: **Types:**\n- **Intrinsic hallucination:** Generated text contradicts the source context\n- **Extrinsic hallucination:** Generated text cannot be verified from source context"
+      },
+      {
+        "global_index": 120,
+        "chunk_id": 17,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "word_count": 74,
+        "token_count": 134,
+        "dense_rank_top50": 46,
+        "bm25_rank_top50": 48,
+        "fused_rank_top50": 31,
+        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Hallucination Detection\n**Types:** - **Intrinsic hallucination:** Generated text contradicts the source context - **Extrinsic hallucination:** Generated text cannot be verified from source context **Detection methods:**\n- NLI (Natural Language Inference) models to check entailment between answer and context\n- Sentence-level factual consistency scoring (BERTScore, SummaC)\n- LLM-as-judge: Ask a separate LLM to evaluate if each claim is supported\n- Self-consistency: Generate multiple answers and check agreement"
+      }
+    ],
+    "Limitations of LLMs": [
+      {
+        "global_index": 13,
+        "chunk_id": 13,
+        "source": "01_transformers_and_llms.md",
+        "word_count": 134,
+        "token_count": 221,
+        "dense_rank_top50": 6,
+        "bm25_rank_top50": 5,
+        "fused_rank_top50": 3,
+        "fused_rank_production": 3,
+        "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
+      }
+    ]
+  },
+  "Q3": {
+    "IndexFlatIP": [
+      {
+        "global_index": 46,
+        "chunk_id": 6,
+        "source": "03_vector_embeddings.md",
+        "word_count": 65,
+        "token_count": 112,
+        "dense_rank_top50": 15,
+        "bm25_rank_top50": 6,
+        "fused_rank_top50": 8,
+        "fused_rank_production": 9,
+        "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot product, enabling extremely efficient computation. In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements."
+      },
+      {
+        "global_index": 47,
+        "chunk_id": 7,
+        "source": "03_vector_embeddings.md",
+        "word_count": 50,
+        "token_count": 86,
+        "dense_rank_top50": 8,
+        "bm25_rank_top50": 4,
+        "fused_rank_top50": 4,
+        "fused_rank_production": 4,
+        "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant."
+      },
+      {
+        "global_index": 49,
+        "chunk_id": 9,
+        "source": "03_vector_embeddings.md",
+        "word_count": 72,
+        "token_count": 110,
+        "dense_rank_top50": 4,
+        "bm25_rank_top50": 1,
+        "fused_rank_top50": 1,
+        "fused_rank_production": 1,
+        "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\nFAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the knowledge base is small (< 100k chunks)"
+      },
+      {
+        "global_index": 50,
+        "chunk_id": 10,
+        "source": "03_vector_embeddings.md",
+        "word_count": 91,
+        "token_count": 159,
+        "dense_rank_top50": 6,
+        "bm25_rank_top50": 8,
+        "fused_rank_top50": 5,
+        "fused_rank_production": 5,
+        "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\n**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, no approximation - Scales to ~1M vectors on CPU comfortably - Used when the knowledge base is small (< 100k chunks) **IndexIVFFlat (Inverted File Index)**\n- Clusters vectors into `nlist` Voronoi cells\n- At query time, only `nprobe` cells are searched\n- O(nprobe × cluster_size) instead of O(n)\n- Tradeoff: recall drops slightly (tunable with nprobe)\n- 10-100x faster than brute-force at scale"
+      },
+      {
+        "global_index": 53,
+        "chunk_id": 13,
+        "source": "03_vector_embeddings.md",
+        "word_count": 71,
+        "token_count": 155,
+        "dense_rank_top50": 1,
+        "bm25_rank_top50": 17,
+        "fused_rank_top50": 7,
+        "fused_rank_production": 7,
+        "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Choosing an Index\n**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined with IVF: IndexIVFPQ For < 10k chunks: `IndexFlatIP` (exact, fast enough)\nFor 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20\nFor > 1M chunks or memory-constrained: `IndexIVFPQ`\nFor latency-critical serving: `IndexHNSW`"
+      },
+      {
+        "global_index": 54,
+        "chunk_id": 14,
+        "source": "03_vector_embeddings.md",
+        "word_count": 55,
+        "token_count": 126,
+        "dense_rank_top50": 5,
+        "bm25_rank_top50": 34,
+        "fused_rank_top50": 10,
+        "fused_rank_production": 8,
+        "full_text": "Vector Embeddings and Similarity Search > BM25 (Best Match 25)\nFor < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks or memory-constrained: `IndexIVFPQ` For latency-critical serving: `IndexHNSW` BM25 is a sparse retrieval algorithm based on term frequency-inverse document frequency (TF-IDF) with saturation and document length normalisation:"
+      }
+    ]
+  }
+}
