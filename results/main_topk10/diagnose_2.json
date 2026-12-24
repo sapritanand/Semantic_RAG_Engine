@@ -1,0 +1,408 @@
+{
+  "question_num": 2,
+  "label": "weak",
+  "question": "What are common limitations of large language models?",
+  "top_raw_dense_score": 0.624043,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.624043,
+      "word_count": 7,
+      "token_count": 10,
+      "preview_200": "# Transformer Architecture and Large Language Models"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 11,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.607326,
+      "word_count": 84,
+      "token_count": 182,
+      "preview_200": "Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction "
+    },
+    {
+      "rank": 3,
+      "chunk_id": 10,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.602199,
+      "word_count": 59,
+      "token_count": 98,
+      "preview_200": "## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction "
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.519898,
+      "word_count": 49,
+      "token_count": 72,
+      "preview_200": "## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accuracy\" that captures response qu"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.500188,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.486812,
+      "word_count": 42,
+      "token_count": 79,
+      "preview_200": "Modern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entire sentences or paragraphs, not just words. They are trained "
+    },
+    {
+      "rank": 7,
+      "chunk_id": 18,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.478833,
+      "word_count": 56,
+      "token_count": 89,
+      "preview_200": "words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English word is 1–2 tokens; code tends to be more token-dense. The vocabu"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 4,
+      "source": "03_vector_embeddings.md",
+      "score": 0.473728,
+      "word_count": 80,
+      "token_count": 142,
+      "preview_200": "For text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry of this vector space encodes semantic relationships: \"king\" - \"man\" + \""
+    },
+    {
+      "rank": 9,
+      "chunk_id": 9,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.458507,
+      "word_count": 57,
+      "token_count": 94,
+      "preview_200": "Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 17,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.453594,
+      "word_count": 60,
+      "token_count": 97,
+      "preview_200": "## Tokenisation LLMs operate on tokens, not raw characters or words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English wor"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 10,
+      "source": "01_transformers_and_llms.md",
+      "score": 9.667564,
+      "word_count": 59,
+      "token_count": 98,
+      "preview_200": "## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 9.615282,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 2,
+      "source": "04_prompt_engineering.md",
+      "score": 8.862219,
+      "word_count": 48,
+      "token_count": 63,
+      "preview_200": "## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 9,
+      "source": "01_transformers_and_llms.md",
+      "score": 7.684349,
+      "word_count": 57,
+      "token_count": 94,
+      "preview_200": "Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 7.101854,
+      "word_count": 7,
+      "token_count": 10,
+      "preview_200": "# Transformer Architecture and Large Language Models"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 6.800013,
+      "word_count": 41,
+      "token_count": 64,
+      "preview_200": "## What are Vector Embeddings? A vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantically similar items are mapped to nearby p"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 3,
+      "source": "04_prompt_engineering.md",
+      "score": 5.765838,
+      "word_count": 69,
+      "token_count": 88,
+      "preview_200": "Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural "
+    },
+    {
+      "rank": 8,
+      "chunk_id": 15,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.255625,
+      "word_count": 37,
+      "token_count": 53,
+      "preview_200": "**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.184764,
+      "word_count": 49,
+      "token_count": 72,
+      "preview_200": "## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accuracy\" that captures response qu"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.146632,
+      "word_count": 18,
+      "token_count": 30,
+      "preview_200": "### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 10,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 59,
+      "token_count": 98,
+      "preview_200": "## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.984864,
+      "word_count": 7,
+      "token_count": 10,
+      "preview_200": "# Transformer Architecture and Large Language Models"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.976669,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.933407,
+      "word_count": 49,
+      "token_count": 72,
+      "preview_200": "## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accuracy\" that captures response qu"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 9,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.933407,
+      "word_count": 57,
+      "token_count": 94,
+      "preview_200": "Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 11,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.49987,
+      "word_count": 84,
+      "token_count": 182,
+      "preview_200": "Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction "
+    },
+    {
+      "rank": 7,
+      "chunk_id": 2,
+      "source": "04_prompt_engineering.md",
+      "score": 0.491935,
+      "word_count": 48,
+      "token_count": 63,
+      "preview_200": "## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 42,
+      "token_count": 79,
+      "preview_200": "Modern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entire sentences or paragraphs, not just words. They are trained "
+    },
+    {
+      "rank": 9,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 41,
+      "token_count": 64,
+      "preview_200": "## What are Vector Embeddings? A vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantically similar items are mapped to nearby p"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 18,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.462566,
+      "word_count": 56,
+      "token_count": 89,
+      "preview_200": "words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English word is 1–2 tokens; code tends to be more token-dense. The vocabu"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 10,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 59,
+      "token_count": 98,
+      "preview_200": "## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.984864,
+      "word_count": 7,
+      "token_count": 10,
+      "preview_200": "# Transformer Architecture and Large Language Models"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.976669,
+      "word_count": 13,
+      "token_count": 19,
+      "preview_200": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.933407,
+      "word_count": 49,
+      "token_count": 72,
+      "preview_200": "## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accuracy\" that captures response qu"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 9,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.933407,
+      "word_count": 57,
+      "token_count": 94,
+      "preview_200": "Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 11,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.49987,
+      "word_count": 84,
+      "token_count": 182,
+      "preview_200": "Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction "
+    },
+    {
+      "rank": 7,
+      "chunk_id": 2,
+      "source": "04_prompt_engineering.md",
+      "score": 0.491935,
+      "word_count": 48,
+      "token_count": 63,
+      "preview_200": "## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 5,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 42,
+      "token_count": 79,
+      "preview_200": "Modern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entire sentences or paragraphs, not just words. They are trained "
+    },
+    {
+      "rank": 9,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 41,
+      "token_count": 64,
+      "preview_200": "## What are Vector Embeddings? A vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantically similar items are mapped to nearby p"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 18,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.462566,
+      "word_count": 56,
+      "token_count": 89,
+      "preview_200": "words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English word is 1–2 tokens; code tends to be more token-dense. The vocabu"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 10,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 59,
+      "token_count": 98,
+      "full_text": "## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction (masked LMs like BERT). \"Large\" refers both to parameter count (billions to trillions) and training data scale (hundreds of billions to trillions of tokens)."
+    },
+    {
+      "rank": 2,
+      "chunk_id": 0,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.984864,
+      "word_count": 7,
+      "token_count": 10,
+      "full_text": "# Transformer Architecture and Large Language Models"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.976669,
+      "word_count": 13,
+      "token_count": 19,
+      "full_text": "# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?"
+    }
+  ],
+  "answer": "I don't have information about that in my knowledge base.",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}

@@ -1,0 +1,408 @@
+{
+  "question_num": 4,
+  "label": "good",
+  "question": "How does the self-attention mechanism work?",
+  "top_raw_dense_score": 0.661455,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.661455,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 7,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.500157,
+      "word_count": 36,
+      "token_count": 58,
+      "preview_200": "Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g., syntactic relationships, coreference, semantic similarity). The outputs "
+    },
+    {
+      "rank": 3,
+      "chunk_id": 6,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.465816,
+      "word_count": 83,
+      "token_count": 113,
+      "preview_200": "the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows th"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.417528,
+      "word_count": 72,
+      "token_count": 100,
+      "preview_200": "## What is the Transformer Architecture? The Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural network"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 14,
+      "source": "04_prompt_engineering.md",
+      "score": 0.362635,
+      "word_count": 25,
+      "token_count": 44,
+      "preview_200": "Few-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. ## Chain-of-Thought (CoT) Prompting"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 15,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.327561,
+      "word_count": 82,
+      "token_count": 145,
+      "preview_200": "**Pre-training:** The model is trained on a large, diverse corpus (Common Crawl, books, code, Wikipedia). This teaches general language understanding and world knowledge. Pre-training is computational"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 16,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.325906,
+      "word_count": 49,
+      "token_count": 69,
+      "preview_200": "**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated an"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 20,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.317089,
+      "word_count": 53,
+      "token_count": 83,
+      "preview_200": "number of tokens the model can process in a single forward pass. Standard Transformers have O(n²) attention complexity, making very long contexts expensive. Modern techniques like sliding window atten"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 13,
+      "source": "04_prompt_engineering.md",
+      "score": 0.313522,
+      "word_count": 44,
+      "token_count": 75,
+      "preview_200": "**Few-shot:** Provide 2–10 examples. Each example costs tokens but significantly improves performance on complex or format-specific tasks. The examples are called \"in-context demonstrations.\" Few-shot"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 19,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.311482,
+      "word_count": 62,
+      "token_count": 91,
+      "preview_200": "## Context Window and Attention Complexity The context window is the maximum number of tokens the model can process in a single forward pass. Standard Transformers have O(n²) attention complexity, mak"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 10.205295,
+      "word_count": 47,
+      "token_count": 81,
+      "preview_200": "A Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representations) and a **decoder** (which generates the output sequence). Models like BE"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 10.169085,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 6.634594,
+      "word_count": 63,
+      "token_count": 81,
+      "preview_200": "Example: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls. ``` CoT works because "
+    },
+    {
+      "rank": 4,
+      "chunk_id": 4,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 6.099131,
+      "word_count": 54,
+      "token_count": 99,
+      "preview_200": "accurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Relevance:** Does the answer address the question? - **Completeness:** Are all aspects of the question addre"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 18,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.476586,
+      "word_count": 25,
+      "token_count": 38,
+      "preview_200": "**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. ### RAGAS Framework"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 16,
+      "source": "04_prompt_engineering.md",
+      "score": 5.343884,
+      "word_count": 82,
+      "token_count": 121,
+      "preview_200": "Chain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) sig"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 3,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 4.981541,
+      "word_count": 102,
+      "token_count": 170,
+      "preview_200": "Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accuracy\" that captures response quality. Responses are open-ende"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 17,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 4.876148,
+      "word_count": 50,
+      "token_count": 71,
+      "preview_200": "**Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks."
+    },
+    {
+      "rank": 9,
+      "chunk_id": 2,
+      "source": "04_prompt_engineering.md",
+      "score": 4.86697,
+      "word_count": 48,
+      "token_count": 63,
+      "preview_200": "## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 18,
+      "source": "01_transformers_and_llms.md",
+      "score": 4.313365,
+      "word_count": 56,
+      "token_count": 89,
+      "preview_200": "words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English word is 1–2 tokens; code tends to be more token-dense. The vocabu"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.504065,
+      "word_count": 47,
+      "token_count": 81,
+      "preview_200": "A Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representations) and a **decoder** (which generates the output sequence). Models like BE"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 7,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.495935,
+      "word_count": 36,
+      "token_count": 58,
+      "preview_200": "Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g., syntactic relationships, coreference, semantic similarity). The outputs "
+    },
+    {
+      "rank": 4,
+      "chunk_id": 6,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.488063,
+      "word_count": 83,
+      "token_count": 113,
+      "preview_200": "the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows th"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 0.488063,
+      "word_count": 63,
+      "token_count": 81,
+      "preview_200": "Example: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls. ``` CoT works because "
+    },
+    {
+      "rank": 6,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.480437,
+      "word_count": 72,
+      "token_count": 100,
+      "preview_200": "## What is the Transformer Architecture? The Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural network"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 4,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.480437,
+      "word_count": 54,
+      "token_count": 99,
+      "preview_200": "accurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Relevance:** Does the answer address the question? - **Completeness:** Are all aspects of the question addre"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 14,
+      "source": "04_prompt_engineering.md",
+      "score": 0.473046,
+      "word_count": 25,
+      "token_count": 44,
+      "preview_200": "Few-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. ## Chain-of-Thought (CoT) Prompting"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 18,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.473046,
+      "word_count": 25,
+      "token_count": 38,
+      "preview_200": "**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. ### RAGAS Framework"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 15,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.465878,
+      "word_count": 82,
+      "token_count": 145,
+      "preview_200": "**Pre-training:** The model is trained on a large, diverse corpus (Common Crawl, books, code, Wikipedia). This teaches general language understanding and world knowledge. Pre-training is computational"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 1.0,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.504065,
+      "word_count": 47,
+      "token_count": 81,
+      "preview_200": "A Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representations) and a **decoder** (which generates the output sequence). Models like BE"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 7,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.495935,
+      "word_count": 36,
+      "token_count": 58,
+      "preview_200": "Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g., syntactic relationships, coreference, semantic similarity). The outputs "
+    },
+    {
+      "rank": 4,
+      "chunk_id": 6,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.488063,
+      "word_count": 83,
+      "token_count": 113,
+      "preview_200": "the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows th"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 0.488063,
+      "word_count": 63,
+      "token_count": 81,
+      "preview_200": "Example: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls. ``` CoT works because "
+    },
+    {
+      "rank": 6,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.480437,
+      "word_count": 72,
+      "token_count": 100,
+      "preview_200": "## What is the Transformer Architecture? The Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural network"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 4,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.480437,
+      "word_count": 54,
+      "token_count": 99,
+      "preview_200": "accurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Relevance:** Does the answer address the question? - **Completeness:** Are all aspects of the question addre"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 14,
+      "source": "04_prompt_engineering.md",
+      "score": 0.473046,
+      "word_count": 25,
+      "token_count": 44,
+      "preview_200": "Few-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. ## Chain-of-Thought (CoT) Prompting"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 18,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.473046,
+      "word_count": 25,
+      "token_count": 38,
+      "preview_200": "**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. ### RAGAS Framework"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 15,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.465878,
+      "word_count": 82,
+      "token_count": 145,
+      "preview_200": "**Pre-training:** The model is trained on a large, diverse corpus (Common Crawl, books, code, Wikipedia). This teaches general language understanding and world knowledge. Pre-training is computational"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 76,
+      "token_count": 105,
+      "full_text": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors. This allows the model to capture long-range dependencies without the vanishing gradient problems of RNNs."
+    },
+    {
+      "rank": 2,
+      "chunk_id": 4,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.504065,
+      "word_count": 47,
+      "token_count": 81,
+      "full_text": "A Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representations) and a **decoder** (which generates the output sequence). Models like BERT use only the encoder, while GPT-style models use only the decoder. Models like T5 use both. ## Self-Attention Mechanism"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 7,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.495935,
+      "word_count": 36,
+      "token_count": 58,
+      "full_text": "Multi-head attention runs several attention heads in parallel, each learning to attend to different aspects of the input (e.g., syntactic relationships, coreference, semantic similarity). The outputs of all heads are concatenated and projected. ## Positional Encoding"
+    }
+  ],
+  "answer": "The self-attention mechanism computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is calculated as the dot product of Q and K, scaled by the square root of the key dimension, and then passed through a softmax function. These scores are used to compute a weighted sum of the Value vectors, allowing the model to capture long-range dependencies without the vanishing gradient problems of RNNs (Source: 01_transformers_and_llms.md).",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}
