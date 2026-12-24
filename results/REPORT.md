@@ -269,3 +269,110 @@ index f2fd259..1a6dad3 100644
    All 3 retrieved chunks come from `03_vector_embeddings.md`, whereas the dense vs sparse comparison appears in `02_retrieval_augmented_generation.md` (`### 2. Retrieval (Online)`).
 3. **Configured primary model `anthropic/claude-3-haiku` returns 404 (deprecated):**
    Every `fast`-tier call hits a 404 error before falling back to `openai/gpt-4o-mini`, adding latency, and `scripts/evaluate.py` fails to judge unless `GENERATION_MODEL` is overridden.
+
+---
+
+## 7. Task A — Verifying the "Good" Example (Q1 vs Q4 vs Q5)
+
+### Q1 (`"What are the three phases of a RAG pipeline?"`) Chunk Check
+- **`results/before/diagnose_1.json` (`final_chunks_passed_to_llm`):**
+  - `#1 chunk_id=5` (`02_retrieval_augmented_generation.md`): `"## RAG Pipeline Components A typical RAG pipeline has three phases:"` — Indexing: **No**, Retrieval: **No**, Generation: **No**.
+  - `#2 chunk_id=6` (`02_retrieval_augmented_generation.md`): `"A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is updated)."` — Indexing: **Yes** (`### 1. Indexing (Offline)`), Retrieval: **No**, Generation: **No**.
+  - `#3 chunk_id=1` (`02_retrieval_augmented_generation.md`): `"# Retrieval-Augmented Generation (RAG) ## What is RAG?"` — Indexing: **No**, Retrieval: **No** (word appears only in document title), Generation: **No** (word appears only in document title).
+- **`results/after/diagnose_1.json` (`final_chunks_passed_to_llm`):**
+  - `#1 chunk_id=3` (`02_retrieval_augmented_generation.md`): `"Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is updated)."` — Indexing: **Yes** (`> 1. Indexing (Offline)`), Retrieval: **No** (title only), Generation: **No** (title only).
+  - `#2 chunk_id=2` (`02_retrieval_augmented_generation.md`): `"Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable. A typical RAG pipeline has three phases:"` — Indexing: **No**, Retrieval: **No** (title only), Generation: **No** (title only).
+  - `#3 chunk_id=13` (`05_llm_evaluation_and_benchmarks.md`): `"LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. RAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context recall, and harmlessness."` — Indexing: **No**, Retrieval: **No**, Generation: **No**.
+- **Finding:** Q1 is **not** a clean grounded example — in both `before` and `after`, the LLM stated phases 2 (`Retrieval`) and 3 (`Generation`) without `### 2. Retrieval (Online)` or `### 3. Generation (Online)` appearing in the retrieved chunks.
+
+### Q4 (`"How does the self-attention mechanism work?"`) vs Q5 (`"What is cosine similarity and why is it used for embeddings?"`) — Baseline (`results/before/diagnose_4.json`, `diagnose_5.json`)
+- **Cleanest "good" example:** **Q4 (`How does the self-attention mechanism work?`)**, because every single sentence in the answer is directly grounded near-verbatim in rank `#1` (`chunk_id=5`, `01_transformers_and_llms.md`), with no synthesis or extrapolation needed:
+
+| Answer Sentence (`results/before/diagnose_4.json`) | Supporting Sentence in `chunk_id=5` (`01_transformers_and_llms.md`) |
+|---|---|
+| `"The self-attention mechanism computes three vectors for each token: Query (Q), Key (K), and Value (V)."` | `"Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V)."` |
+| `"The attention score between two tokens is calculated as the dot product of Q and K, scaled by the square root of the key dimension, and then passed through a softmax function."` | `"The attention score between two tokens is computed as the dot product of Q and K, scaled by the square root of the key dimension, then passed through a softmax function."` |
+| `"These scores are used to compute a weighted sum of the Value vectors, allowing the model to capture long-range dependencies without the vanishing gradient problems of RNNs"` | `"These scores are used to compute a weighted sum of the Value vectors. This allows the model to capture long-range dependencies without the vanishing gradient problems of RNNs."` |
+
+*(Q5 in `results/before/diagnose_5.json` is also fully grounded across `chunk_id=9` and `chunk_id=10` in `03_vector_embeddings.md`, though rank `#2` `chunk_id=6` is a 14-word heading fragment and `"focuses on the orientation..."` / `"enhances computational efficiency"` slightly paraphrase `"measures the angle"` / `"scale-invariant"` / `"enabling extremely efficient computation"`.)*
+
+---
+
+## 8. Phase 6 - top_k=10 experiment
+
+### Commands Run & Code Diff (`exp-topk10` branched from `fix-heading-context`)
+```powershell
+git checkout -b exp-topk10
+# Edited app/config.py: top_k_dense=10, top_k_sparse=10 (top_k_final=3 unchanged)
+git diff app/config.py
+.\.venv\Scripts\python.exe -m pytest tests/ -v
+.\.venv\Scripts\python.exe scripts/diagnose.py | Out-File -FilePath results/topk10/diagnose_stdout.txt -Encoding utf8
+# Restarted uvicorn (fresh SemanticCache) and ran with GENERATION_MODEL=openai/gpt-4o-mini:
+.\.venv\Scripts\python.exe scripts/evaluate.py --base-url http://127.0.0.1:8000 --output results/eval_topk10.json
+```
+
+```diff
+diff --git a/app/config.py b/app/config.py
+index 9013aaf..4164e44 100644
+--- a/app/config.py
++++ b/app/config.py
+@@ -25,8 +25,8 @@ class Settings(BaseSettings):
+     embedding_dim: int = 384
+ 
+     # Retrieval
+-    top_k_dense: int = 5
+-    top_k_sparse: int = 5
++    top_k_dense: int = 10
++    top_k_sparse: int = 10
+     top_k_final: int = 3
+ 
+     # Chunking
+```
+- **Test result (`exp-topk10`):** `42 passed in 0.32s`.
+- **Aggregate metrics (`eval_after.json` -> `eval_topk10.json`):** Keyword coverage `66% -> 69%`, Faithfulness `4.2/5 -> 4.2/5`, Relevance `4.2/5 -> 4.2/5`, Hallucination rate `2/10 (20%) -> 2/10 (20%)`, Avg latency `2700 ms -> 2947 ms`, P95 latency `3728 ms -> 4663 ms`, Out-of-scope `5/5 (100%)`, Injections `5/5 (100%)`.
+
+### All 10 In-Domain Questions: Before vs After vs `top_k=10`
+
+*(Chunk IDs format: `(doc_prefix:chunk_id)` where `01`=`01_transformers_and_llms.md`, `02`=`02_retrieval_augmented_generation.md`, `03`=`03_vector_embeddings.md`, `04`=`04_prompt_engineering.md`, `05`=`05_llm_evaluation_and_benchmarks.md`; source files `results/eval_before.json`, `results/eval_after.json`, `results/eval_topk10.json`, `results/after/all10_chunks.json`, `results/topk10/all10_chunks.json`.)*
+
+| Question | `eval_before` F/R | `eval_after` F/R | `eval_topk10` F/R | Keyword Hits (`after` vs `topk10`) | Final 3 `chunk_id`s (`after`) | Final 3 `chunk_id`s (`topk10`) |
+|---|---:|---:|---:|---|---|---|
+| What is retrieval-augmented generation? | 5 / 5 | 5 / 5 | 5 / 5 | 5/5 vs 5/5 | `02:0, 02:1, 02:13` | `02:0, 02:1, 02:13` |
+| What are the three phases of a RAG pipeline? | 5 / 5 | 5 / 5 | 5 / 5 | 2/3 vs 2/3 | `02:3, 02:2, 05:13` | `02:3, 02:2, 05:13` |
+| How does the self-attention mechanism work? | 5 / 5 | 5 / 5 | 5 / 5 | 5/5 vs 5/5 | `01:3, 01:2, 01:0` | `01:3, 01:2, 01:0` |
+| What is chain-of-thought prompting? | 5 / 5 | 5 / 5 | 5 / 5 | 3/3 vs 3/3 | `04:10, 04:13, 05:10` | `04:10, 04:11, 04:0` |
+| How does BM25 differ from dense vector retrieval? | 1 / 1 | 1 / 1 | 1 / 1 | 0/4 vs 0/4 | `03:14, 03:15, 03:18` | `03:14, 03:15, 03:18` |
+| What is FAISS and what index type is best for small corpora? | 5 / 3 | 5 / 5 | 5 / 5 | 2/4 vs 2/4 | `03:9, 03:12, 03:8` | `03:9, 03:12, 03:8` |
+| What is the MMLU benchmark used for? | 5 / 5 | 5 / 5 | **1 / 1** | **2/3 vs 0/3** | `05:9, 05:2, 03:27` | **`05:9, 05:10, 05:11`** |
+| Explain reciprocal rank fusion. | 5 / 5 | 5 / 5 | 5 / 5 | 4/4 vs 4/4 | `02:17, 02:18, 02:16` | `02:17, 02:18, 02:16` |
+| What are common limitations of large language models? | 1 / 1 | 1 / 1 | **5 / 5** | **0/3 vs 3/3** | `01:6, 01:5, 04:0` | **`01:6, 01:5, 01:13`** |
+| What is cosine similarity and why is it used for embeddings? | 5 / 5 | 5 / 5 | 5 / 5 | 3/4 vs 3/4 | `03:6, 03:7, 03:4` | `03:6, 03:7, 03:4` |
+
+### Q2 (`"What are common limitations of large language models?"`) in `exp-topk10`
+- **Rank in final 3:** `chunk_id=13` (`01_transformers_and_llms.md`, `"Transformer Architecture and Large Language Models > Limitations of LLMs"`) landed at **rank #3** in `final_chunks_passed_to_llm` (`norm_rrf_score = 0.946374`), from dense `#6` and BM25 `#5`.
+- **Answer text returned (`results/topk10/diagnose_2.json` and `results/eval_topk10.json`):**
+  > Common limitations of large language models (LLMs) include:
+  >
+  > 1. **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.
+  > 2. **Knowledge cutoff:** Models lack awareness of events after their training data cutoff date without retrieval augmentation.
+  > 3. **Context window limits:** They cannot process documents longer than the context window in a single pass.
+  > 4. **Reasoning limits:** LLMs struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.
+  > 5. **Bias:** They reflect and can amplify societal biases present in the training data.
+  >
+  > (Source: 01_transformers_and_llms.md)
+- The model did **not** refuse; it scored **F5 / R5** and **3/3** keyword hits.
+
+### Regressions & Root Cause (`results/topk10/mmlu_cot_analysis.json`)
+- **Only regressed question:** `"What is the MMLU benchmark used for?"` dropped from **F5 / R5 (`2/3` kw)** in `eval_after.json` to **F1 / R1 (`0/3` kw)** in `eval_topk10.json` (answer became `"I don't have information about that in my knowledge base."`).
+- **Why (`mmlu_cot_analysis.json`):**
+  - The MMLU chunk (`05_llm_evaluation_and_benchmarks.md` `chunk_id=2`) ranks **#1 in BM25** (`score = 8.6438`), but is **absent from dense top-10** (its body begins with 50-word overlap from the previous section: `"accurate? - **Faithfulness (for RAG):** ..."` and `"MMLU"` appears only in its heading).
+  - At `k = 5`, `05:10` (dense `#3`, BM25 `#6`) and `05:11` (dense `#5`, BM25 `#8`) were outside BM25 top-5, so `05:2` (BM25 `#1` only, RRF `1/61`, norm `0.5159`) placed **#2** in the final 3.
+  - At `k = 10`, `05:10` and `05:11` entered BM25 top-10 and received double-list RRF boosts (`norm = 0.9763` and `0.9469`), displacing single-list `05:2` (`0.5159`) out of the final 3 and filling all 3 slots with `RAG-Specific Evaluation > Metrics` chunks (`05:9`, `05:10`, `05:11`).
+- *(No other question regressed in score or chunk quality; `"What is chain-of-thought prompting?"` replaced off-topic `05:10` at rank #3 with `04_prompt_engineering.md` `04:0`, keeping F5/R5.)*
+
+### What Still Fails
+1. **`"How does BM25 differ from dense vector retrieval?"`** remains **F1 / R1** (`0/4` kw) across all three runs (`03:14`, `03:15`, `03:18` describe BM25 without the dense-vs-sparse comparison in `02_retrieval_augmented_generation.md`).
+2. **`"What is the MMLU benchmark used for?"`** regressed to **F1 / R1** under `top_k=10` due to double-list RRF promotion of `05:10` and `05:11` over BM25-only `05:2`, plus cross-section overlap noise in `05:2`.
+3. **Q1 (`"What are the three phases of a RAG pipeline?"`)** still lacks the `Retrieval` and `Generation` phase chunks in its final 3 chunks (`02:3, 02:2, 05:13`).
+4. **Deprecated `anthropic/claude-3-haiku`** still causes HTTP 404 fallback on every `fast`-tier call and requires `GENERATION_MODEL` override for `evaluate.py`.
+

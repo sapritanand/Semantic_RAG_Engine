@@ -1,0 +1,408 @@
+{
+  "question_num": 1,
+  "label": "good",
+  "question": "What are the three phases of a RAG pipeline?",
+  "top_raw_dense_score": 0.547665,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.547665,
+      "word_count": 46,
+      "token_count": 66,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.516882,
+      "word_count": 52,
+      "token_count": 85,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabric"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.393094,
+      "word_count": 61,
+      "token_count": 92,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discu"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 7,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.351525,
+      "word_count": 81,
+      "token_count": 142,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 3. Generation (Online)\nTypes of retrieval: - **Dense retrieval:** Uses embedding cosine similarity. Good for semantic matching. - **Spa"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 10,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.346647,
+      "word_count": 44,
+      "token_count": 76,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Chunking Strategies\n**Semantic/paragraph chunking:** Split on paragraph boundaries (blank lines, section headers). Keeps semantic units whole, more expensive to "
+    },
+    {
+      "rank": 6,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.33003,
+      "word_count": 74,
+      "token_count": 121,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\nRAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. M"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 8,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.305527,
+      "word_count": 53,
+      "token_count": 88,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Chunking Strategies\nRetrieved chunks are assembled into a context string and injected into the LLM prompt alongside the user's question. The LLM is instructed to"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 16,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.303874,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Hallucination Detection\nHallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG sys"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 28,
+      "source": "04_prompt_engineering.md",
+      "score": 0.298594,
+      "word_count": 39,
+      "token_count": 70,
+      "preview_200": "Prompt Engineering > Temperature and Sampling Parameters\n**Max tokens:** Hard cap on response length. Set appropriately to control cost and latency. **Stop sequences:** Tokens or strings at which gene"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 9,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.297304,
+      "word_count": 46,
+      "token_count": 90,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Chunking Strategies\n**Fixed-size chunking:** Split by fixed token count with overlap (e.g., 512 tokens, 50-token overlap). Simple but cuts mid-sentence. **Semant"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 9.593178,
+      "word_count": 46,
+      "token_count": 66,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 7.550828,
+      "word_count": 52,
+      "token_count": 85,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabric"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 6.658701,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 22,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 6.446099,
+      "word_count": 54,
+      "token_count": 118,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Advanced RAG Techniques\n**Re-ranking:** After initial retrieval, apply a cross-encoder model (e.g., ms-marco-MiniLM-L-6-v2) to re-score the top-k chunks. Cross-e"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 5.919448,
+      "word_count": 98,
+      "token_count": 128,
+      "preview_200": "Prompt Engineering > System Prompts\nBest practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and lengt"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 0,
+      "source": "04_prompt_engineering.md",
+      "score": 5.558671,
+      "word_count": 50,
+      "token_count": 64,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 10,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 5.434528,
+      "word_count": 46,
+      "token_count": 67,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context R"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 5.329594,
+      "word_count": 87,
+      "token_count": 140,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 1,
+      "source": "04_prompt_engineering.md",
+      "score": 5.152205,
+      "word_count": 76,
+      "token_count": 96,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 2,
+      "source": "03_vector_embeddings.md",
+      "score": 5.151746,
+      "word_count": 90,
+      "token_count": 159,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nFor text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry o"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 1.0,
+      "word_count": 46,
+      "token_count": 66,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.983871,
+      "word_count": 52,
+      "token_count": 85,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabric"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.484127,
+      "word_count": 61,
+      "token_count": 92,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discu"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.484127,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 7,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 81,
+      "token_count": 142,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 3. Generation (Online)\nTypes of retrieval: - **Dense retrieval:** Uses embedding cosine similarity. Good for semantic matching. - **Spa"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 22,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 54,
+      "token_count": 118,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Advanced RAG Techniques\n**Re-ranking:** After initial retrieval, apply a cross-encoder model (e.g., ms-marco-MiniLM-L-6-v2) to re-score the top-k chunks. Cross-e"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 10,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.469231,
+      "word_count": 44,
+      "token_count": 76,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Chunking Strategies\n**Semantic/paragraph chunking:** Split on paragraph boundaries (blank lines, section headers). Keeps semantic units whole, more expensive to "
+    },
+    {
+      "rank": 8,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 0.469231,
+      "word_count": 98,
+      "token_count": 128,
+      "preview_200": "Prompt Engineering > System Prompts\nBest practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and lengt"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.462121,
+      "word_count": 74,
+      "token_count": 121,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\nRAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. M"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 0,
+      "source": "04_prompt_engineering.md",
+      "score": 0.462121,
+      "word_count": 50,
+      "token_count": 64,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 1.0,
+      "word_count": 46,
+      "token_count": 66,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector "
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.983871,
+      "word_count": 52,
+      "token_count": 85,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabric"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.484127,
+      "word_count": 61,
+      "token_count": 92,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discu"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 2,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.484127,
+      "word_count": 126,
+      "token_count": 184,
+      "preview_200": "Transformer Architecture and Large Language Models > Self-Attention Mechanism\nA Transformer consists of two main components: an **encoder** (which processes the input and creates contextual representa"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 7,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 81,
+      "token_count": 142,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 3. Generation (Online)\nTypes of retrieval: - **Dense retrieval:** Uses embedding cosine similarity. Good for semantic matching. - **Spa"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 22,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 54,
+      "token_count": 118,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Advanced RAG Techniques\n**Re-ranking:** After initial retrieval, apply a cross-encoder model (e.g., ms-marco-MiniLM-L-6-v2) to re-score the top-k chunks. Cross-e"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 10,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.469231,
+      "word_count": 44,
+      "token_count": 76,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > Chunking Strategies\n**Semantic/paragraph chunking:** Split on paragraph boundaries (blank lines, section headers). Keeps semantic units whole, more expensive to "
+    },
+    {
+      "rank": 8,
+      "chunk_id": 17,
+      "source": "04_prompt_engineering.md",
+      "score": 0.469231,
+      "word_count": 98,
+      "token_count": 128,
+      "preview_200": "Prompt Engineering > System Prompts\nBest practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and lengt"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.462121,
+      "word_count": 74,
+      "token_count": 121,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\nRAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. M"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 0,
+      "source": "04_prompt_engineering.md",
+      "score": 0.462121,
+      "word_count": 50,
+      "token_count": 64,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 3,
+      "source": "02_retrieval_augmented_generation.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 46,
+      "token_count": 66,
+      "full_text": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nA typical RAG pipeline has three phases: Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is updated)."
+    },
+    {
+      "rank": 2,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "norm_rrf_score": 0.983871,
+      "word_count": 52,
+      "token_count": 85,
+      "full_text": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components\nRAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable. A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "norm_rrf_score": 0.484127,
+      "word_count": 61,
+      "token_count": 92,
+      "full_text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. RAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context recall, and harmlessness."
+    }
+  ],
+  "answer": "The three phases of a RAG pipeline are: 1) Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database; 2) Retrieval of relevant documents; 3) Generation of responses based on the retrieved documents. This is done once or when the knowledge base is updated (Source: 02_retrieval_augmented_generation.md).",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}

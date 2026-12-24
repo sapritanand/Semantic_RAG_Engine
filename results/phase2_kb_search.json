@@ -10,7 +10,7 @@
         "dense_rank_top50": 6,
         "bm25_rank_top50": 5,
         "fused_rank_top50": 3,
-        "fused_rank_production": 8,
+        "fused_rank_production": 3,
         "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
       },
       {
@@ -144,7 +144,7 @@
         "dense_rank_top50": 6,
         "bm25_rank_top50": 5,
         "fused_rank_top50": 3,
-        "fused_rank_production": 8,
+        "fused_rank_production": 3,
         "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
       }
     ]
@@ -160,7 +160,7 @@
         "dense_rank_top50": 15,
         "bm25_rank_top50": 6,
         "fused_rank_top50": 8,
-        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "fused_rank_production": 9,
         "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot product, enabling extremely efficient computation. In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements."
       },
       {
@@ -172,7 +172,7 @@
         "dense_rank_top50": 8,
         "bm25_rank_top50": 4,
         "fused_rank_top50": 4,
-        "fused_rank_production": 5,
+        "fused_rank_production": 4,
         "full_text": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant."
       },
       {
@@ -196,7 +196,7 @@
         "dense_rank_top50": 6,
         "bm25_rank_top50": 8,
         "fused_rank_top50": 5,
-        "fused_rank_production": "ABSENT_FROM_PROD_FUSED",
+        "fused_rank_production": 5,
         "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\n**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, no approximation - Scales to ~1M vectors on CPU comfortably - Used when the knowledge base is small (< 100k chunks) **IndexIVFFlat (Inverted File Index)**\n- Clusters vectors into `nlist` Voronoi cells\n- At query time, only `nprobe` cells are searched\n- O(nprobe × cluster_size) instead of O(n)\n- Tradeoff: recall drops slightly (tunable with nprobe)\n- 10-100x faster than brute-force at scale"
       },
       {
@@ -208,7 +208,7 @@
         "dense_rank_top50": 1,
         "bm25_rank_top50": 17,
         "fused_rank_top50": 7,
-        "fused_rank_production": 4,
+        "fused_rank_production": 7,
         "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Choosing an Index\n**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined with IVF: IndexIVFPQ For < 10k chunks: `IndexFlatIP` (exact, fast enough)\nFor 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20\nFor > 1M chunks or memory-constrained: `IndexIVFPQ`\nFor latency-critical serving: `IndexHNSW`"
       },
       {
@@ -220,7 +220,7 @@
         "dense_rank_top50": 5,
         "bm25_rank_top50": 34,
         "fused_rank_top50": 10,
-        "fused_rank_production": 6,
+        "fused_rank_production": 8,
         "full_text": "Vector Embeddings and Similarity Search > BM25 (Best Match 25)\nFor < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks or memory-constrained: `IndexIVFPQ` For latency-critical serving: `IndexHNSW` BM25 is a sparse retrieval algorithm based on term frequency-inverse document frequency (TF-IDF) with saturation and document length normalisation:"
       }
     ]

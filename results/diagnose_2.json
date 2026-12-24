@@ -209,6 +209,33 @@
     },
     {
       "rank": 3,
+      "chunk_id": 13,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.946374,
+      "word_count": 134,
+      "token_count": 221,
+      "preview_200": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-co"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 0,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.934677,
+      "word_count": 53,
+      "token_count": 77,
+      "preview_200": "LLM Evaluation and Benchmarks > Why LLM Evaluation is Hard\nEvaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accura"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 8,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.91833,
+      "word_count": 49,
+      "token_count": 88,
+      "preview_200": "Transformer Architecture and Large Language Models > Pre-training and Fine-tuning\nLLMs go through two main training phases: **Pre-training:** The model is trained on a large, diverse corpus (Common Cr"
+    },
+    {
+      "rank": 6,
       "chunk_id": 0,
       "source": "04_prompt_engineering.md",
       "score": 0.508065,
@@ -217,16 +244,7 @@
       "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
     },
     {
-      "rank": 4,
-      "chunk_id": 0,
-      "source": "05_llm_evaluation_and_benchmarks.md",
-      "score": 0.491935,
-      "word_count": 53,
-      "token_count": 77,
-      "preview_200": "LLM Evaluation and Benchmarks > Why LLM Evaluation is Hard\nEvaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like \"accura"
-    },
-    {
-      "rank": 5,
+      "rank": 7,
       "chunk_id": 10,
       "source": "01_transformers_and_llms.md",
       "score": 0.484249,
@@ -235,7 +253,7 @@
       "preview_200": "Transformer Architecture and Large Language Models > Tokenisation\n**Fine-tuning:** The pre-trained model is further trained on task-specific data to align it with particular use cases. Instruction fin"
     },
     {
-      "rank": 6,
+      "rank": 8,
       "chunk_id": 1,
       "source": "04_prompt_engineering.md",
       "score": 0.484249,
@@ -244,7 +262,7 @@
       "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
     },
     {
-      "rank": 7,
+      "rank": 9,
       "chunk_id": 11,
       "source": "01_transformers_and_llms.md",
       "score": 0.476799,
@@ -253,13 +271,13 @@
       "preview_200": "Transformer Architecture and Large Language Models > Context Window and Attention Complexity\nwords. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subwo"
     },
     {
-      "rank": 8,
-      "chunk_id": 13,
-      "source": "01_transformers_and_llms.md",
-      "score": 0.476799,
-      "word_count": 134,
-      "token_count": 221,
-      "preview_200": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-co"
+      "rank": 10,
+      "chunk_id": 0,
+      "source": "03_vector_embeddings.md",
+      "score": 0.469575,
+      "word_count": 46,
+      "token_count": 71,
+      "preview_200": "Vector Embeddings and Similarity Search > What are Vector Embeddings?\nA vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantical"
     }
   ],
   "fused_from_top10_inputs_top10": [
@@ -375,15 +393,15 @@
     },
     {
       "rank": 3,
-      "chunk_id": 0,
-      "source": "04_prompt_engineering.md",
-      "norm_rrf_score": 0.508065,
-      "word_count": 50,
-      "token_count": 64,
-      "full_text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety."
+      "chunk_id": 13,
+      "source": "01_transformers_and_llms.md",
+      "norm_rrf_score": 0.946374,
+      "word_count": 134,
+      "token_count": 221,
+      "full_text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
     }
   ],
-  "answer": "I don't have information about that in my knowledge base.",
+  "answer": "Common limitations of large language models (LLMs) include:\n\n1. **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n2. **Knowledge cutoff:** Models lack awareness of events after their training data cutoff date without retrieval augmentation.\n3. **Context window limits:** They cannot process documents longer than the context window in a single pass.\n4. **Reasoning limits:** LLMs struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n5. **Bias:** They reflect and can amplify societal biases present in the training data. \n\n(Source: 01_transformers_and_llms.md)",
   "model_used": "openai/gpt-4o-mini",
   "routing_tier": "fast",
   "rejected": false

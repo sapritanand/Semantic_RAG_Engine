@@ -260,6 +260,24 @@
       "word_count": 98,
       "token_count": 128,
       "preview_200": "Prompt Engineering > System Prompts\nBest practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and lengt"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.462121,
+      "word_count": 74,
+      "token_count": 121,
+      "preview_200": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\nRAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. M"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 0,
+      "source": "04_prompt_engineering.md",
+      "score": 0.462121,
+      "word_count": 50,
+      "token_count": 64,
+      "preview_200": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit des"
     }
   ],
   "fused_from_top10_inputs_top10": [

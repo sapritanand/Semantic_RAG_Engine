@@ -218,6 +218,33 @@
     },
     {
       "rank": 4,
+      "chunk_id": 7,
+      "source": "03_vector_embeddings.md",
+      "score": 0.947294,
+      "word_count": 50,
+      "token_count": 86,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 10,
+      "source": "03_vector_embeddings.md",
+      "score": 0.932506,
+      "word_count": 91,
+      "token_count": 159,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\n**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, n"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 11,
+      "source": "03_vector_embeddings.md",
+      "score": 0.926664,
+      "word_count": 82,
+      "token_count": 146,
+      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\n**IndexIVFFlat (Inverted File Index)** - Clusters vectors into `nlist` Voronoi cells - At query time, only"
+    },
+    {
+      "rank": 7,
       "chunk_id": 13,
       "source": "03_vector_embeddings.md",
       "score": 0.512,
@@ -226,16 +253,7 @@
       "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Choosing an Index\n**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory"
     },
     {
-      "rank": 5,
-      "chunk_id": 7,
-      "source": "03_vector_embeddings.md",
-      "score": 0.488,
-      "word_count": 50,
-      "token_count": 86,
-      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (in"
-    },
-    {
-      "rank": 6,
+      "rank": 8,
       "chunk_id": 14,
       "source": "03_vector_embeddings.md",
       "score": 0.480492,
@@ -244,13 +262,22 @@
       "preview_200": "Vector Embeddings and Similarity Search > BM25 (Best Match 25)\nFor < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks o"
     },
     {
-      "rank": 7,
-      "chunk_id": 11,
+      "rank": 9,
+      "chunk_id": 6,
       "source": "03_vector_embeddings.md",
-      "score": 0.480492,
-      "word_count": 82,
-      "token_count": 146,
-      "preview_200": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search) > Index Types\n**IndexIVFFlat (Inverted File Index)** - Clusters vectors into `nlist` Voronoi cells - At query time, only"
+      "score": 0.473212,
+      "word_count": 65,
+      "token_count": 112,
+      "preview_200": "Vector Embeddings and Similarity Search > Cosine Similarity\nCosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalise"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 4,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.466149,
+      "word_count": 113,
+      "token_count": 200,
+      "preview_200": "Retrieval-Augmented Generation (RAG) > RAG Pipeline Components > 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector d"
     }
   ],
   "fused_from_top10_inputs_top10": [
@@ -374,7 +401,7 @@
       "full_text": "Vector Embeddings and Similarity Search > FAISS (Facebook AI Similarity Search)\nOther similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant. FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs:"
     }
   ],
-  "answer": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. The best index type for small corpora is **IndexFlatIP / IndexFlatL2**, which performs brute-force comparison against all vectors, ensuring 100% recall with no approximation, and is suitable for knowledge bases smaller than 100k chunks (Source: 03_vector_embeddings.md).",
+  "answer": "FAISS is an open-source library from Meta for efficient similarity search over dense vectors. The best index type for small corpora is **IndexFlatIP / IndexFlatL2**, which performs brute-force comparison against all vectors, ensuring 100% recall with no approximation, and scales comfortably to ~1M vectors on CPU (Source: 03_vector_embeddings.md).",
   "model_used": "openai/gpt-4o-mini",
   "routing_tier": "fast",
   "rejected": false

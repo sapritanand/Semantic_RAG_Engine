@@ -1,0 +1,232 @@
+[
+  {
+    "question": "What is retrieval-augmented generation?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 0,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 1,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 0.983871
+      },
+      {
+        "rank": 3,
+        "chunk_id": 13,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 0.939351
+      }
+    ]
+  },
+  {
+    "question": "What are the three phases of a RAG pipeline?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 3,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 2,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 0.983871
+      },
+      {
+        "rank": 3,
+        "chunk_id": 13,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.484127
+      }
+    ]
+  },
+  {
+    "question": "How does the self-attention mechanism work?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 3,
+        "source": "01_transformers_and_llms.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 2,
+        "source": "01_transformers_and_llms.md",
+        "score": 1.0
+      },
+      {
+        "rank": 3,
+        "chunk_id": 0,
+        "source": "01_transformers_and_llms.md",
+        "score": 0.488063
+      }
+    ]
+  },
+  {
+    "question": "What is chain-of-thought prompting?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 10,
+        "source": "04_prompt_engineering.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 11,
+        "source": "04_prompt_engineering.md",
+        "score": 0.946315
+      },
+      {
+        "rank": 3,
+        "chunk_id": 0,
+        "source": "04_prompt_engineering.md",
+        "score": 0.940239
+      }
+    ]
+  },
+  {
+    "question": "How does BM25 differ from dense vector retrieval?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 14,
+        "source": "03_vector_embeddings.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 15,
+        "source": "03_vector_embeddings.md",
+        "score": 0.992572
+      },
+      {
+        "rank": 3,
+        "chunk_id": 18,
+        "source": "03_vector_embeddings.md",
+        "score": 0.992572
+      }
+    ]
+  },
+  {
+    "question": "What is FAISS and what index type is best for small corpora?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 9,
+        "source": "03_vector_embeddings.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 12,
+        "source": "03_vector_embeddings.md",
+        "score": 0.999488
+      },
+      {
+        "rank": 3,
+        "chunk_id": 8,
+        "source": "03_vector_embeddings.md",
+        "score": 0.999488
+      }
+    ]
+  },
+  {
+    "question": "What is the MMLU benchmark used for?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 9,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 10,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.976288
+      },
+      {
+        "rank": 3,
+        "chunk_id": 11,
+        "source": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.946895
+      }
+    ]
+  },
+  {
+    "question": "Explain reciprocal rank fusion.",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 17,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 18,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 0.983871
+      },
+      {
+        "rank": 3,
+        "chunk_id": 16,
+        "source": "02_retrieval_augmented_generation.md",
+        "score": 0.968254
+      }
+    ]
+  },
+  {
+    "question": "What are common limitations of large language models?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 6,
+        "source": "01_transformers_and_llms.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 5,
+        "source": "01_transformers_and_llms.md",
+        "score": 0.99974
+      },
+      {
+        "rank": 3,
+        "chunk_id": 13,
+        "source": "01_transformers_and_llms.md",
+        "score": 0.946374
+      }
+    ]
+  },
+  {
+    "question": "What is cosine similarity and why is it used for embeddings?",
+    "chunks": [
+      {
+        "rank": 1,
+        "chunk_id": 6,
+        "source": "03_vector_embeddings.md",
+        "score": 1.0
+      },
+      {
+        "rank": 2,
+        "chunk_id": 7,
+        "source": "03_vector_embeddings.md",
+        "score": 0.984502
+      },
+      {
+        "rank": 3,
+        "chunk_id": 4,
+        "source": "03_vector_embeddings.md",
+        "score": 0.968981
+      }
+    ]
+  }
+]

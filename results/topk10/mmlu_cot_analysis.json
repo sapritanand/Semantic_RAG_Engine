@@ -1,0 +1,386 @@
+{
+  "What is the MMLU benchmark used for?": {
+    "dense10": [
+      {
+        "rank": 1,
+        "chunk_id": 9,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.5115,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\nCovers 56 datasets across 8 task types (classification, clustering, retrieval, etc.). The standard benchmark for embedding model quality. all-MiniLM-L6-v2 achieves 56.3 average score; text-embedding-3-large achieves 64.6. **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 27,
+        "src": "03_vector_embeddings.md",
+        "score": 0.4808,
+        "text": "Vector Embeddings and Similarity Search > Embedding Model Selection Tradeoffs\n| |--------|-------------------|-----------------| | Latency | ~10–30ms (CPU) | 100–500ms (API) | | Cost | Free (compute only) | $0.02–$0.13/1M tokens | | Privacy | Data stays local | Data sent to provider | | Quality | Good | Excellent | | Consistency | Fixed model | API may change | For production RAG systems, `all-MiniLM-L6-v2` is a strong default: 80MB, 14ms/query on CPU, good MTEB benchmark scores, Apache-2.0 license."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 10,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4597,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall."
+      },
+      {
+        "rank": 4,
+        "chunk_id": 14,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4497,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\nRAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context recall, and harmlessness. **Faithfulness computation:**\n1. Break the generated answer into claims (e.g., using an LLM)\n2. For each claim, check if it can be inferred from the retrieved context\n3. Faithfulness = (supported claims) / (total claims)"
+      },
+      {
+        "rank": 5,
+        "chunk_id": 11,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4387,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks."
+      },
+      {
+        "rank": 6,
+        "chunk_id": 28,
+        "src": "03_vector_embeddings.md",
+        "score": 0.4217,
+        "text": "Vector Embeddings and Similarity Search > Approximate Nearest Neighbour (ANN) Search\nFor production RAG systems, `all-MiniLM-L6-v2` is a strong default: 80MB, 14ms/query on CPU, good MTEB benchmark scores, Apache-2.0 license. Exact nearest neighbour search in high dimensions is O(n×d) and does not scale. ANN algorithms trade a small amount of accuracy (recall) for large speed gains."
+      },
+      {
+        "rank": 7,
+        "chunk_id": 29,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4205,
+        "text": "LLM Evaluation and Benchmarks > Performance vs Cost Tradeoffs\n| Claude Haiku | $0.25/MTok | ~200ms | Good | | Claude Sonnet | $3/MTok | ~400ms | Very Good | | Claude Opus | $15/MTok | ~800ms | Excellent | | GPT-4o-mini | $0.15/MTok | ~200ms | Good | | GPT-4o | $2.5/MTok | ~500ms | Very Good | For most RAG Q&A workloads, Haiku or GPT-4o-mini offers the best cost-to-quality ratio. Upgrade to Sonnet/Opus only for complex reasoning tasks."
+      },
+      {
+        "rank": 8,
+        "chunk_id": 13,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4138,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > RAGAS Framework\n**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. RAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context recall, and harmlessness."
+      },
+      {
+        "rank": 9,
+        "chunk_id": 21,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4113,
+        "text": "LLM Evaluation and Benchmarks > Human Evaluation\nFor high-stakes applications, human evaluation remains the gold standard. Common approaches: **Pairwise comparison (A/B testing):** Annotators choose between two responses. Reduces cognitive load vs absolute rating."
+      },
+      {
+        "rank": 10,
+        "chunk_id": 15,
+        "src": "02_retrieval_augmented_generation.md",
+        "score": 0.4107,
+        "text": "Retrieval-Augmented Generation (RAG) > Embedding Models\n| |-------|-----------|-------|---------| | all-MiniLM-L6-v2 | 384 | ~14ms/query CPU | Good for English | | all-mpnet-base-v2 | 768 | ~25ms CPU | Better quality | | text-embedding-3-small (OpenAI) | 1536 | API latency | Very high quality | | text-embedding-ada-002 (OpenAI) | 1536 | API latency | High quality | Local models (MiniLM, MPNet) avoid API costs and latency but are less powerful than hosted models. The choice depends on latency budget and cost constraints."
+      }
+    ],
+    "bm2510": [
+      {
+        "rank": 1,
+        "chunk_id": 2,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 8.6438,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MMLU (Massive Multitask Language Understanding)\naccurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Relevance:** Does the answer address the question? - **Completeness:** Are all aspects of the question addressed? - **Fluency:** Is the response grammatically correct and readable? - **Safety:** Does the response avoid harmful, biased, or offensive content? A multiple-choice benchmark covering 57 academic subjects from elementary school to professional level (law, medicine, history, math, etc.). Tests factual knowledge breadth. Top models (GPT-4, Claude 3 Opus) exceed 86% accuracy."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 8,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 6.5966,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MTEB (Massive Text Embedding Benchmark)\nA heterogeneous benchmark for information retrieval across 18 datasets covering different domains and task types. Used to evaluate embedding models and retrieval systems. Covers 56 datasets across 8 task types (classification, clustering, retrieval, etc.). The standard benchmark for embedding model quality. all-MiniLM-L6-v2 achieves 56.3 average score; text-embedding-3-large achieves 64.6."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 5,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 6.0828,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > HellaSwag\n800 grade-school math word problems requiring multi-step reasoning. Used to measure chain-of-thought reasoning capability. GPT-4 achieves ~92%; smaller models struggle without CoT. A commonsense reasoning benchmark where the model must complete a sentence from 4 choices. Tests world knowledge and common sense."
+      },
+      {
+        "rank": 4,
+        "chunk_id": 4,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 6.0648,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > GSM8K (Grade School Math)\nA code generation benchmark with 164 Python programming problems. The model must write a function given a docstring; correctness is evaluated by running unit tests. Measures pass@k (the probability that at least one of k generated solutions passes all tests). 800 grade-school math word problems requiring multi-step reasoning. Used to measure chain-of-thought reasoning capability. GPT-4 achieves ~92%; smaller models struggle without CoT."
+      },
+      {
+        "rank": 5,
+        "chunk_id": 9,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 5.9005,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\nCovers 56 datasets across 8 task types (classification, clustering, retrieval, etc.). The standard benchmark for embedding model quality. all-MiniLM-L6-v2 achieves 56.3 average score; text-embedding-3-large achieves 64.6. **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+      },
+      {
+        "rank": 6,
+        "chunk_id": 10,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 5.4872,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall."
+      },
+      {
+        "rank": 7,
+        "chunk_id": 0,
+        "src": "04_prompt_engineering.md",
+        "score": 5.2431,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety."
+      },
+      {
+        "rank": 8,
+        "chunk_id": 11,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 5.1086,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks."
+      },
+      {
+        "rank": 9,
+        "chunk_id": 0,
+        "src": "01_transformers_and_llms.md",
+        "score": 5.0438,
+        "text": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural networks (RNNs) and LSTMs as the dominant architecture for sequence modelling tasks. The core innovation is the **self-attention mechanism**, which allows each token in a sequence to attend to every other token simultaneously, rather than processing tokens one at a time."
+      },
+      {
+        "rank": 10,
+        "chunk_id": 7,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 4.8677,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > BEIR (Benchmarking IR)\nMeasures whether models give truthful answers to questions that humans often answer incorrectly (due to misconceptions). Tests calibration and resistance to sycophancy. A heterogeneous benchmark for information retrieval across 18 datasets covering different domains and task types. Used to evaluate embedding models and retrieval systems."
+      }
+    ],
+    "final_k5": [
+      {
+        "rank": 1,
+        "chunk_id": 9,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 1.0,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\nCovers 56 datasets across 8 task types (classification, clustering, retrieval, etc.). The standard benchmark for embedding model quality. all-MiniLM-L6-v2 achieves 56.3 average score; text-embedding-3-large achieves 64.6. **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 2,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.5159,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > MMLU (Massive Multitask Language Understanding)\naccurate? - **Faithfulness (for RAG):** Is the answer grounded in the provided context? - **Relevance:** Does the answer address the question? - **Completeness:** Are all aspects of the question addressed? - **Fluency:** Is the response grammatically correct and readable? - **Safety:** Does the response avoid harmful, biased, or offensive content? A multiple-choice benchmark covering 57 academic subjects from elementary school to professional level (law, medicine, history, math, etc.). Tests factual knowledge breadth. Top models (GPT-4, Claude 3 Opus) exceed 86% accuracy."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 27,
+        "src": "03_vector_embeddings.md",
+        "score": 0.5076,
+        "text": "Vector Embeddings and Similarity Search > Embedding Model Selection Tradeoffs\n| |--------|-------------------|-----------------| | Latency | ~10–30ms (CPU) | 100–500ms (API) | | Cost | Free (compute only) | $0.02–$0.13/1M tokens | | Privacy | Data stays local | Data sent to provider | | Quality | Good | Excellent | | Consistency | Fixed model | API may change | For production RAG systems, `all-MiniLM-L6-v2` is a strong default: 80MB, 14ms/query on CPU, good MTEB benchmark scores, Apache-2.0 license."
+      }
+    ],
+    "final_k10": [
+      {
+        "rank": 1,
+        "chunk_id": 9,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 1.0,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\nCovers 56 datasets across 8 task types (classification, clustering, retrieval, etc.). The standard benchmark for embedding model quality. all-MiniLM-L6-v2 achieves 56.3 average score; text-embedding-3-large achieves 64.6. **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 10,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.9763,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 11,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.9469,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks."
+      }
+    ]
+  },
+  "What is chain-of-thought prompting?": {
+    "dense10": [
+      {
+        "rank": 1,
+        "chunk_id": 13,
+        "src": "04_prompt_engineering.md",
+        "score": 0.654,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nCoT works because it forces the model to externalise intermediate reasoning steps, reducing the chance of skipping a logical step. **Tree of Thought (ToT):** An extension of CoT where the model explores multiple reasoning branches simultaneously and selects the most promising path. Better for combinatorial search problems."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 10,
+        "src": "04_prompt_engineering.md",
+        "score": 0.6174,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. Chain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 14,
+        "src": "04_prompt_engineering.md",
+        "score": 0.6161,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\n**Tree of Thought (ToT):** An extension of CoT where the model explores multiple reasoning branches simultaneously and selects the most promising path. Better for combinatorial search problems. **ReAct:** Combines reasoning (Thought) with action (Act) steps. The model interleaves reasoning steps with tool calls (search, calculator, code execution). Used in agent frameworks."
+      },
+      {
+        "rank": 4,
+        "chunk_id": 11,
+        "src": "04_prompt_engineering.md",
+        "score": 0.5322,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems. Example:\n```\nQ: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have?\nA: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls.\n```"
+      },
+      {
+        "rank": 5,
+        "chunk_id": 15,
+        "src": "04_prompt_engineering.md",
+        "score": 0.5301,
+        "text": "Prompt Engineering > System Prompts\n**ReAct:** Combines reasoning (Thought) with action (Act) steps. The model interleaves reasoning steps with tool calls (search, calculator, code execution). Used in agent frameworks. In instruction-tuned LLMs (Claude, GPT-4, Gemini), a **system prompt** sets persistent context, role, and constraints for the entire conversation. System prompts are processed before user messages and have higher priority."
+      },
+      {
+        "rank": 6,
+        "chunk_id": 12,
+        "src": "04_prompt_engineering.md",
+        "score": 0.4281,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nExample: ``` Q: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have? A: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls. ``` CoT works because it forces the model to externalise intermediate reasoning steps, reducing the chance of skipping a logical step."
+      },
+      {
+        "rank": 7,
+        "chunk_id": 2,
+        "src": "04_prompt_engineering.md",
+        "score": 0.3854,
+        "text": "Prompt Engineering > Basic Prompting Principles\nPrompt engineering is a core skill for anyone building LLM applications. Unlike fine-tuning, prompt improvements require no training — they can be tested and deployed instantly. **Be specific and explicit.** Vague instructions produce vague outputs. Instead of \"write a summary,\" specify \"write a 3-sentence summary focusing on the main findings, suitable for a technical audience.\""
+      },
+      {
+        "rank": 8,
+        "chunk_id": 0,
+        "src": "04_prompt_engineering.md",
+        "score": 0.3718,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety."
+      },
+      {
+        "rank": 9,
+        "chunk_id": 16,
+        "src": "04_prompt_engineering.md",
+        "score": 0.3634,
+        "text": "Prompt Engineering > System Prompts\nIn instruction-tuned LLMs (Claude, GPT-4, Gemini), a **system prompt** sets persistent context, role, and constraints for the entire conversation. System prompts are processed before user messages and have higher priority. Best practices for system prompts:\n1. Define the model's persona and expertise\n2. State what the model should and should not do\n3. Specify response format and length expectations\n4. Provide context about the deployment environment\n5. Add safety guardrails explicitly"
+      },
+      {
+        "rank": 10,
+        "chunk_id": 1,
+        "src": "04_prompt_engineering.md",
+        "score": 0.3626,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety. Prompt engineering is a core skill for anyone building LLM applications. Unlike fine-tuning, prompt improvements require no training — they can be tested and deployed instantly."
+      }
+    ],
+    "bm2510": [
+      {
+        "rank": 1,
+        "chunk_id": 10,
+        "src": "04_prompt_engineering.md",
+        "score": 4.6234,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. Chain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 10,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 3.8048,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 0,
+        "src": "04_prompt_engineering.md",
+        "score": 3.5878,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety."
+      },
+      {
+        "rank": 4,
+        "chunk_id": 13,
+        "src": "01_transformers_and_llms.md",
+        "score": 3.411,
+        "text": "Transformer Architecture and Large Language Models > Limitations of LLMs\nAt sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.\n- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.\n- **Context window limits:** Cannot process documents longer than the context window in a single pass.\n- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.\n- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data."
+      },
+      {
+        "rank": 5,
+        "chunk_id": 7,
+        "src": "03_vector_embeddings.md",
+        "score": 3.3781,
+        "text": "Vector Embeddings and Similarity Search > Cosine Similarity\nIn practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant."
+      },
+      {
+        "rank": 6,
+        "chunk_id": 11,
+        "src": "04_prompt_engineering.md",
+        "score": 3.3333,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems. Example:\n```\nQ: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have?\nA: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls.\n```"
+      },
+      {
+        "rank": 7,
+        "chunk_id": 4,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 3.3141,
+        "text": "LLM Evaluation and Benchmarks > Standard NLP Benchmarks > GSM8K (Grade School Math)\nA code generation benchmark with 164 Python programming problems. The model must write a function given a docstring; correctness is evaluated by running unit tests. Measures pass@k (the probability that at least one of k generated solutions passes all tests). 800 grade-school math word problems requiring multi-step reasoning. Used to measure chain-of-thought reasoning capability. GPT-4 achieves ~92%; smaller models struggle without CoT."
+      },
+      {
+        "rank": 8,
+        "chunk_id": 0,
+        "src": "02_retrieval_augmented_generation.md",
+        "score": 3.3123,
+        "text": "Retrieval-Augmented Generation (RAG) > What is RAG?\nRetrieval-Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and injecting them into the model's context at inference time. It was introduced in the 2020 paper \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" by Lewis et al."
+      },
+      {
+        "rank": 9,
+        "chunk_id": 1,
+        "src": "04_prompt_engineering.md",
+        "score": 3.2576,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety. Prompt engineering is a core skill for anyone building LLM applications. Unlike fine-tuning, prompt improvements require no training — they can be tested and deployed instantly."
+      },
+      {
+        "rank": 10,
+        "chunk_id": 0,
+        "src": "01_transformers_and_llms.md",
+        "score": 3.2275,
+        "text": "Transformer Architecture and Large Language Models > What is the Transformer Architecture?\nThe Transformer is a deep learning architecture introduced in the 2017 paper \"Attention Is All You Need\" by Vaswani et al. It replaced recurrent neural networks (RNNs) and LSTMs as the dominant architecture for sequence modelling tasks. The core innovation is the **self-attention mechanism**, which allows each token in a sequence to attend to every other token simultaneously, rather than processing tokens one at a time."
+      }
+    ],
+    "final_k5": [
+      {
+        "rank": 1,
+        "chunk_id": 10,
+        "src": "04_prompt_engineering.md",
+        "score": 1.0,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. Chain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 13,
+        "src": "04_prompt_engineering.md",
+        "score": 0.5041,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nCoT works because it forces the model to externalise intermediate reasoning steps, reducing the chance of skipping a logical step. **Tree of Thought (ToT):** An extension of CoT where the model explores multiple reasoning branches simultaneously and selects the most promising path. Better for combinatorial search problems."
+      },
+      {
+        "rank": 3,
+        "chunk_id": 10,
+        "src": "05_llm_evaluation_and_benchmarks.md",
+        "score": 0.4959,
+        "text": "LLM Evaluation and Benchmarks > RAG-Specific Evaluation > Metrics\n**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall."
+      }
+    ],
+    "final_k10": [
+      {
+        "rank": 1,
+        "chunk_id": 10,
+        "src": "04_prompt_engineering.md",
+        "score": 1.0,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nFew-shot prompting is powerful because Transformers can perform gradient-free \"in-context learning\" — they infer the pattern from examples without weight updates. Chain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems."
+      },
+      {
+        "rank": 2,
+        "chunk_id": 11,
+        "src": "04_prompt_engineering.md",
+        "score": 0.9463,
+        "text": "Prompt Engineering > Chain-of-Thought (CoT) Prompting\nChain-of-thought prompting instructs the model to reason step by step before giving a final answer. Adding \"Let's think step by step\" (zero-shot CoT) or providing reasoning examples (few-shot CoT) significantly improves performance on arithmetic, logical reasoning, and multi-step problems. Example:\n```\nQ: Roger has 5 tennis balls. He buys 2 more cans of 3 balls each. How many does he have?\nA: Roger starts with 5 balls. 2 cans × 3 balls = 6 balls. 5 + 6 = 11 balls.\n```"
+      },
+      {
+        "rank": 3,
+        "chunk_id": 0,
+        "src": "04_prompt_engineering.md",
+        "score": 0.9402,
+        "text": "Prompt Engineering > What is Prompt Engineering?\nPrompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural language, how the prompt is written dramatically affects response quality, accuracy, and safety."
+      }
+    ]
+  }
+}
