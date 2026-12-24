@@ -1,0 +1,335 @@
+﻿================================================================================
+PHASE 1: REPRODUCING Q1, Q2, Q3
+================================================================================
+
+--- Q1 (good): What are the three phases of a RAG pipeline? ---
+Top raw dense score: 0.8579 (threshold: 0.28)
+
+[a] Dense Top-10:
+  #01 chunk_id=05 src=02_retrieval_augmented_generation.md score=0.8579 | '## RAG Pipeline Components A typical RAG pipeline has three phases:'
+  #02 chunk_id=06 src=02_retrieval_augmented_generation.md score=0.5427 | 'A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don'
+  #03 chunk_id=01 src=02_retrieval_augmented_generation.md score=0.5205 | '# Retrieval-Augmented Generation (RAG) ## What is RAG?'
+  #04 chunk_id=04 src=02_retrieval_augmented_generation.md score=0.4235 | "RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses i"
+  #05 chunk_id=33 src=02_retrieval_augmented_generation.md score=0.3780 | 'For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. ## Common RAG Failure Modes'
+  #06 chunk_id=13 src=05_llm_evaluation_and_benchmarks.md score=0.3461 | '## RAG-Specific Evaluation ### Metrics'
+  #07 chunk_id=20 src=05_llm_evaluation_and_benchmarks.md score=0.3423 | 'RAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context '
+  #08 chunk_id=02 src=02_retrieval_augmented_generation.md score=0.3355 | "## What is RAG? Retrieval-Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and injecting them into the model's con"
+  #09 chunk_id=22 src=05_llm_evaluation_and_benchmarks.md score=0.3295 | '### Hallucination Detection Hallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems:'
+  #10 chunk_id=18 src=05_llm_evaluation_and_benchmarks.md score=0.3267 | '**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. ### RAGAS Framework'
+
+[b] BM25 Top-10:
+  #01 chunk_id=05 src=02_retrieval_augmented_generation.md score=9.4613 | '## RAG Pipeline Components A typical RAG pipeline has three phases:'
+  #02 chunk_id=06 src=02_retrieval_augmented_generation.md score=8.2991 | 'A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don'
+  #03 chunk_id=15 src=05_llm_evaluation_and_benchmarks.md score=7.0268 | '**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th'
+  #04 chunk_id=05 src=01_transformers_and_llms.md score=6.6621 | '## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s'
+  #05 chunk_id=14 src=05_llm_evaluation_and_benchmarks.md score=6.5372 | '### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision.'
+  #06 chunk_id=30 src=02_retrieval_augmented_generation.md score=6.0019 | '**Self-RAG:** The LLM decides whether to retrieve at all, what to retrieve, and whether retrieved content is relevant. More compute-intensive but reduces unnecessary retrieval. ## RAG vs Fine-tuning'
+  #07 chunk_id=02 src=04_prompt_engineering.md score=5.3119 | '## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc'
+  #08 chunk_id=23 src=04_prompt_engineering.md score=5.1124 | "Best practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and length expectations 4. Provide context ab"
+  #09 chunk_id=16 src=05_llm_evaluation_and_benchmarks.md score=4.8988 | '**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated an'
+  #10 chunk_id=01 src=03_vector_embeddings.md score=4.7764 | '# Vector Embeddings and Similarity Search ## What are Vector Embeddings?'
+
+[c] Fused Top-10 (from production k_dense=5, k_sparse=5):
+  #01 chunk_id=05 src=02_retrieval_augmented_generation.md score=1.0000 | '## RAG Pipeline Components A typical RAG pipeline has three phases:'
+  #02 chunk_id=06 src=02_retrieval_augmented_generation.md score=0.9839 | 'A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don'
+  #03 chunk_id=01 src=02_retrieval_augmented_generation.md score=0.4841 | '# Retrieval-Augmented Generation (RAG) ## What is RAG?'
+  #04 chunk_id=15 src=05_llm_evaluation_and_benchmarks.md score=0.4841 | '**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th'
+  #05 chunk_id=04 src=02_retrieval_augmented_generation.md score=0.4766 | "RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses i"
+  #06 chunk_id=05 src=01_transformers_and_llms.md score=0.4766 | '## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s'
+  #07 chunk_id=33 src=02_retrieval_augmented_generation.md score=0.4692 | 'For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. ## Common RAG Failure Modes'
+  #08 chunk_id=14 src=05_llm_evaluation_and_benchmarks.md score=0.4692 | '### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision.'
+
+[d] Exact final chunks passed to LLM (top_k_final=3):
+  --- Final #1 (chunk_id=5, src=02_retrieval_augmented_generation.md, score=1.0000, words=11, tokens=15) ---
+## RAG Pipeline Components A typical RAG pipeline has three phases:
+  --- Final #2 (chunk_id=6, src=02_retrieval_augmented_generation.md, score=0.9839, words=39, tokens=57) ---
+A typical RAG pipeline has three phases: ### 1. Indexing (Offline)
+Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is updated).
+  --- Final #3 (chunk_id=1, src=02_retrieval_augmented_generation.md, score=0.4841, words=8, tokens=16) ---
+# Retrieval-Augmented Generation (RAG) ## What is RAG?
+
+[e] Exact answer returned (model=openai/gpt-4o-mini, tier=fast):
+The three phases of a RAG pipeline are: 1. Indexing (Offline), 2. Retrieval, and 3. Generation. (Source: 02_retrieval_augmented_generation.md)
+Saved -> results\diagnose_1.json
+
+--- Q2 (weak): What are common limitations of large language models? ---
+Top raw dense score: 0.6240 (threshold: 0.28)
+
+[a] Dense Top-10:
+  #01 chunk_id=00 src=01_transformers_and_llms.md score=0.6240 | '# Transformer Architecture and Large Language Models'
+  #02 chunk_id=11 src=01_transformers_and_llms.md score=0.6073 | 'Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction '
+  #03 chunk_id=10 src=01_transformers_and_llms.md score=0.6022 | '## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction '
+  #04 chunk_id=02 src=05_llm_evaluation_and_benchmarks.md score=0.5199 | '## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like "accuracy" that captures response qu'
+  #05 chunk_id=01 src=01_transformers_and_llms.md score=0.5002 | '# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?'
+  #06 chunk_id=05 src=03_vector_embeddings.md score=0.4868 | 'Modern sentence embedding models (like all-MiniLM-L6-v2 from the Sentence Transformers library) produce fixed-size representations for entire sentences or paragraphs, not just words. They are trained '
+  #07 chunk_id=18 src=01_transformers_and_llms.md score=0.4788 | 'words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English word is 1–2 tokens; code tends to be more token-dense. The vocabu'
+  #08 chunk_id=04 src=03_vector_embeddings.md score=0.4737 | 'For text, an embedding model takes a string and returns a fixed-length float vector (e.g., 384 or 1536 dimensions). The geometry of this vector space encodes semantic relationships: "king" - "man" + "'
+  #09 chunk_id=09 src=01_transformers_and_llms.md score=0.4585 | 'Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme'
+  #10 chunk_id=17 src=01_transformers_and_llms.md score=0.4536 | '## Tokenisation LLMs operate on tokens, not raw characters or words. Modern LLMs use Byte-Pair Encoding (BPE) or SentencePiece tokenisation, which splits text into subword units. A typical English wor'
+
+[b] BM25 Top-10:
+  #01 chunk_id=10 src=01_transformers_and_llms.md score=9.6676 | '## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction '
+  #02 chunk_id=01 src=01_transformers_and_llms.md score=9.6153 | '# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?'
+  #03 chunk_id=02 src=04_prompt_engineering.md score=8.8622 | '## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc'
+  #04 chunk_id=09 src=01_transformers_and_llms.md score=7.6843 | 'Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme'
+  #05 chunk_id=00 src=01_transformers_and_llms.md score=7.1019 | '# Transformer Architecture and Large Language Models'
+  #06 chunk_id=02 src=03_vector_embeddings.md score=6.8000 | '## What are Vector Embeddings? A vector embedding is a dense numerical representation of data (text, images, audio) in a high-dimensional space, where semantically similar items are mapped to nearby p'
+  #07 chunk_id=03 src=04_prompt_engineering.md score=5.7658 | 'Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Since LLMs are prompted in natural '
+  #08 chunk_id=15 src=05_llm_evaluation_and_benchmarks.md score=5.2556 | '**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th'
+  #09 chunk_id=02 src=05_llm_evaluation_and_benchmarks.md score=5.1848 | '## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like "accuracy" that captures response qu'
+  #10 chunk_id=14 src=05_llm_evaluation_and_benchmarks.md score=5.1466 | '### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision.'
+
+[c] Fused Top-10 (from production k_dense=5, k_sparse=5):
+  #01 chunk_id=10 src=01_transformers_and_llms.md score=1.0000 | '## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction '
+  #02 chunk_id=00 src=01_transformers_and_llms.md score=0.9849 | '# Transformer Architecture and Large Language Models'
+  #03 chunk_id=01 src=01_transformers_and_llms.md score=0.9767 | '# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?'
+  #04 chunk_id=11 src=01_transformers_and_llms.md score=0.4999 | 'Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction '
+  #05 chunk_id=02 src=04_prompt_engineering.md score=0.4919 | '## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc'
+  #06 chunk_id=02 src=05_llm_evaluation_and_benchmarks.md score=0.4842 | '## Why LLM Evaluation is Hard Evaluating large language models is significantly harder than evaluating traditional ML models. There is no single scalar metric like "accuracy" that captures response qu'
+  #07 chunk_id=09 src=01_transformers_and_llms.md score=0.4842 | 'Transformers process all tokens in parallel (unlike RNNs), they have no inherent notion of order. Positional encodings are added to token embeddings to inject sequence information. Original Transforme'
+
+[d] Exact final chunks passed to LLM (top_k_final=3):
+  --- Final #1 (chunk_id=10, src=01_transformers_and_llms.md, score=1.0000, words=59, tokens=98) ---
+## What are Large Language Models (LLMs)? Large Language Models are Transformer-based models trained on massive text corpora using a **language modelling objective** — typically next-token prediction (autoregressive LMs like GPT) or masked token prediction (masked LMs like BERT). "Large" refers both to parameter count (billions to trillions) and training data scale (hundreds of billions to trillions of tokens).
+  --- Final #2 (chunk_id=0, src=01_transformers_and_llms.md, score=0.9849, words=7, tokens=10) ---
+# Transformer Architecture and Large Language Models
+  --- Final #3 (chunk_id=1, src=01_transformers_and_llms.md, score=0.9767, words=13, tokens=19) ---
+# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?
+
+[e] Exact answer returned (model=openai/gpt-4o-mini, tier=fast):
+I don't have information about that in my knowledge base.
+Saved -> results\diagnose_2.json
+
+--- Q3 (weak): What is FAISS and what index type is best for small corpora? ---
+Top raw dense score: 0.5807 (threshold: 0.28)
+
+[a] Dense Top-10:
+  #01 chunk_id=18 src=03_vector_embeddings.md score=0.5807 | '**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined wit'
+  #02 chunk_id=17 src=03_vector_embeddings.md score=0.5513 | '**IndexHNSW (Hierarchical Navigable Small World)** - Graph-based approximate nearest neighbour - Excellent recall-speed tradeoff - Memory-resident, no disk requirement - Best for real-time serving at '
+  #03 chunk_id=13 src=03_vector_embeddings.md score=0.5164 | 'FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types'
+  #04 chunk_id=14 src=03_vector_embeddings.md score=0.5128 | '### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno'
+  #05 chunk_id=12 src=03_vector_embeddings.md score=0.4952 | '## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr'
+  #06 chunk_id=24 src=03_vector_embeddings.md score=0.4842 | 'Where: - `f(qi, D)` = frequency of term qi in document D - `|D|` = document length - `avgdl` = average document length in corpus - `k1` ≈ 1.2–2.0 (term frequency saturation) - `b` ≈ 0.75 (length norma'
+  #07 chunk_id=19 src=03_vector_embeddings.md score=0.4656 | '### Choosing an Index For < 10k chunks: `IndexFlatIP` (exact, fast enough)\nFor 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20\nFor > 1M chunks or memory-constrained: `IndexIVFPQ`\nFor la'
+  #08 chunk_id=20 src=03_vector_embeddings.md score=0.4608 | 'For < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks or memory-constrained: `IndexIVFPQ` For latency-critical serving'
+  #09 chunk_id=15 src=03_vector_embeddings.md score=0.4509 | '**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, no approximation - Scales to ~1M vectors on CPU comfortably - Used when the knowledge base is s'
+  #10 chunk_id=07 src=02_retrieval_augmented_generation.md score=0.4456 | '### 1. Indexing (Offline) Documents are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is upd'
+
+[b] BM25 Top-10:
+  #01 chunk_id=13 src=03_vector_embeddings.md score=10.3283 | 'FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types'
+  #02 chunk_id=12 src=03_vector_embeddings.md score=10.1529 | '## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr'
+  #03 chunk_id=10 src=03_vector_embeddings.md score=9.8550 | 'In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Eu'
+  #04 chunk_id=01 src=01_transformers_and_llms.md score=8.3243 | '# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?'
+  #05 chunk_id=01 src=03_vector_embeddings.md score=8.0249 | '# Vector Embeddings and Similarity Search ## What are Vector Embeddings?'
+  #06 chunk_id=22 src=04_prompt_engineering.md score=7.9006 | 'In instruction-tuned LLMs (Claude, GPT-4, Gemini), a **system prompt** sets persistent context, role, and constraints for the entire conversation. System prompts are processed before user messages and'
+  #07 chunk_id=09 src=03_vector_embeddings.md score=7.4877 | 'Cosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot pr'
+  #08 chunk_id=01 src=02_retrieval_augmented_generation.md score=7.3785 | '# Retrieval-Augmented Generation (RAG) ## What is RAG?'
+  #09 chunk_id=01 src=04_prompt_engineering.md score=7.3785 | '# Prompt Engineering ## What is Prompt Engineering?'
+  #10 chunk_id=14 src=03_vector_embeddings.md score=6.9094 | '### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno'
+
+[c] Fused Top-10 (from production k_dense=5, k_sparse=5):
+  #01 chunk_id=13 src=03_vector_embeddings.md score=1.0000 | 'FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types'
+  #02 chunk_id=12 src=03_vector_embeddings.md score=0.9767 | '## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tr'
+  #03 chunk_id=18 src=03_vector_embeddings.md score=0.5081 | '**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined wit'
+  #04 chunk_id=17 src=03_vector_embeddings.md score=0.4999 | '**IndexHNSW (Hierarchical Navigable Small World)** - Graph-based approximate nearest neighbour - Excellent recall-speed tradeoff - Memory-resident, no disk requirement - Best for real-time serving at '
+  #05 chunk_id=10 src=03_vector_embeddings.md score=0.4919 | 'In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Eu'
+  #06 chunk_id=14 src=03_vector_embeddings.md score=0.4842 | '### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**\n- Brute-force comparison against all vectors\n- 100% recall, no approximation\n- Scales to ~1M vectors on CPU comfortably\n- Used when the kno'
+  #07 chunk_id=01 src=01_transformers_and_llms.md score=0.4842 | '# Transformer Architecture and Large Language Models ## What is the Transformer Architecture?'
+  #08 chunk_id=01 src=03_vector_embeddings.md score=0.4768 | '# Vector Embeddings and Similarity Search ## What are Vector Embeddings?'
+
+[d] Exact final chunks passed to LLM (top_k_final=3):
+  --- Final #1 (chunk_id=13, src=03_vector_embeddings.md, score=1.0000, words=26, tokens=38) ---
+FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs: ### Index Types
+  --- Final #2 (chunk_id=12, src=03_vector_embeddings.md, score=0.9767, words=29, tokens=43) ---
+## FAISS (Facebook AI Similarity Search) FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs:
+  --- Final #3 (chunk_id=18, src=03_vector_embeddings.md, score=0.5081, words=34, tokens=64) ---
+**IndexIVFPQ (Product Quantization)** - Compresses vectors using product quantization - 4-16x memory reduction vs flat float32 - Slight accuracy loss; acceptable for large corpora - Often combined with IVF: IndexIVFPQ ### Choosing an Index
+
+[e] Exact answer returned (model=openai/gpt-4o-mini, tier=fast):
+FAISS is an open-source library from Meta for efficient similarity search over dense vectors. It provides multiple index types with different accuracy/speed tradeoffs. The context does not specify which index type is best for small corpora. 
+
+I don't have information about that in my knowledge base.
+Saved -> results\diagnose_3.json
+
+================================================================================
+PHASE 2: IS THE ANSWER IN THE KNOWLEDGE BASE?
+================================================================================
+
+--- Q2: What are common limitations of large language models? ---
+
+  Term='Hallucination' | global_idx=23 chunk_id=23 src=01_transformers_and_llms.md words=87 tokens=149
+  Ranks -> dense(top50)=25, bm25(top50)=17, fused(top50)=8, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+## Limitations of LLMs - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.
+- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.
+- **Context window limits:** Cannot process documents longer than the context window in a single pass.
+- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.
+- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data.
+
+  Term='Hallucination' | global_idx=27 chunk_id=3 src=02_retrieval_augmented_generation.md words=84 tokens=133
+  Ranks -> dense(top50)=35, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+Retrieval-Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and injecting them into the model's context at inference time. It was introduced in the 2020 paper "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" by Lewis et al. RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable.
+
+  Term='Hallucination' | global_idx=28 chunk_id=4 src=02_retrieval_augmented_generation.md words=42 tokens=71
+  Ranks -> dense(top50)=20, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=40, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses in retrieved documents, RAG makes LLMs more factual, up-to-date, and verifiable. ## RAG Pipeline Components
+
+  Term='Hallucination' | global_idx=55 chunk_id=31 src=02_retrieval_augmented_generation.md words=67 tokens=118
+  Ranks -> dense(top50)=49, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+## RAG vs Fine-tuning | Aspect | RAG | Fine-tuning |
+|--------|-----|-------------|
+| Knowledge update | Instant (update index) | Requires retraining |
+| Cost | Retrieval + inference | Large training cost |
+| Hallucination | Lower (grounded) | Can still hallucinate |
+| Factual precision | High (citable sources) | Depends on training data |
+| Generalisation | Limited to KB | Better generalisation |
+
+  Term='Hallucination' | global_idx=56 chunk_id=32 src=02_retrieval_augmented_generation.md words=66 tokens=91
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+(update index) | Requires retraining | | Cost | Retrieval + inference | Large training cost | | Hallucination | Lower (grounded) | Can still hallucinate | | Factual precision | High (citable sources) | Depends on training data | | Generalisation | Limited to KB | Better generalisation | For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning.
+
+  Term='Hallucination' | global_idx=58 chunk_id=34 src=02_retrieval_augmented_generation.md words=96 tokens=154
+  Ranks -> dense(top50)=34, bm25(top50)=27, fused(top50)=15, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+## Common RAG Failure Modes - **Retrieval failure:** The correct chunk is not retrieved (low recall). Causes: poor embedding model, bad chunking, query-document vocabulary mismatch.
+- **Context dilution:** Retrieved chunks are relevant but the LLM ignores them in favour of parametric knowledge.
+- **Faithfulness failure:** The LLM generates content not supported by retrieved chunks (hallucination despite RAG).
+- **Lost in the middle:** LLMs attend poorly to information in the middle of long context windows. Keep the most relevant chunk first.
+- **Chunk boundary issues:** Key information split across two chunks; neither chunk alone answers the query.
+
+  Term='Hallucination' | global_idx=158 chunk_id=16 src=05_llm_evaluation_and_benchmarks.md words=49 tokens=69
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=29, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks.
+
+  Term='Hallucination' | global_idx=159 chunk_id=17 src=05_llm_evaluation_and_benchmarks.md words=50 tokens=71
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+**Faithfulness:** Is every claim in the generated answer supported by the retrieved context? Measures hallucination rate. Computed by checking each sentence of the answer against the retrieved chunks. **Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context.
+
+  Term='Hallucination' | global_idx=163 chunk_id=21 src=05_llm_evaluation_and_benchmarks.md words=38 tokens=68
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+**Faithfulness computation:** 1. Break the generated answer into claims (e.g., using an LLM) 2. For each claim, check if it can be inferred from the retrieved context 3. Faithfulness = (supported claims) / (total claims) ### Hallucination Detection
+
+  Term='Hallucination' | global_idx=164 chunk_id=22 src=05_llm_evaluation_and_benchmarks.md words=22 tokens=32
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+### Hallucination Detection Hallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems:
+
+  Term='Hallucination' | global_idx=165 chunk_id=23 src=05_llm_evaluation_and_benchmarks.md words=40 tokens=70
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+Hallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems: **Types:**
+- **Intrinsic hallucination:** Generated text contradicts the source context
+- **Extrinsic hallucination:** Generated text cannot be verified from source context
+
+  Term='Hallucination' | global_idx=166 chunk_id=24 src=05_llm_evaluation_and_benchmarks.md words=64 tokens=118
+  Ranks -> dense(top50)=ABSENT_FROM_TOP_50, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=ABSENT_FROM_TOP_50, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+**Types:** - **Intrinsic hallucination:** Generated text contradicts the source context - **Extrinsic hallucination:** Generated text cannot be verified from source context **Detection methods:**
+- NLI (Natural Language Inference) models to check entailment between answer and context
+- Sentence-level factual consistency scoring (BERTScore, SummaC)
+- LLM-as-judge: Ask a separate LLM to evaluate if each claim is supported
+- Self-consistency: Generate multiple answers and check agreement
+
+  Term='Limitations of LLMs' | global_idx=22 chunk_id=22 src=01_transformers_and_llms.md words=45 tokens=74
+  Ranks -> dense(top50)=17, bm25(top50)=11, fused(top50)=7, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. ## Limitations of LLMs
+
+  Term='Limitations of LLMs' | global_idx=23 chunk_id=23 src=01_transformers_and_llms.md words=87 tokens=149
+  Ranks -> dense(top50)=25, bm25(top50)=17, fused(top50)=8, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+## Limitations of LLMs - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.
+- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.
+- **Context window limits:** Cannot process documents longer than the context window in a single pass.
+- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.
+- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data.
+
+--- Q3: What is FAISS and what index type is best for small corpora? ---
+
+  Term='IndexFlatIP' | global_idx=68 chunk_id=9 src=03_vector_embeddings.md words=57 tokens=99
+  Ranks -> dense(top50)=26, bm25(top50)=7, fused(top50)=7, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+Cosine similarity measures the angle between two vectors, not their magnitude. It ranges from -1 (opposite) to +1 (identical). For normalised vectors (unit length), cosine similarity equals the dot product, enabling extremely efficient computation. In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements.
+
+  Term='IndexFlatIP' | global_idx=69 chunk_id=10 src=03_vector_embeddings.md words=42 tokens=73
+  Ranks -> dense(top50)=12, bm25(top50)=3, fused(top50)=4, fused(prod k=5)=5
+  Full text:
+In practice, embeddings are L2-normalised before indexing, so dot product search equals cosine search — this is what FAISS `IndexFlatIP` (inner product) implements. Other similarity metrics include Euclidean distance and Manhattan distance, but cosine similarity dominates for NLP because it is scale-invariant.
+
+  Term='IndexFlatIP' | global_idx=73 chunk_id=14 src=03_vector_embeddings.md words=38 tokens=64
+  Ranks -> dense(top50)=4, bm25(top50)=10, fused(top50)=3, fused(prod k=5)=6
+  Full text:
+### Index Types **IndexFlatIP / IndexFlatL2 (Exact Search)**
+- Brute-force comparison against all vectors
+- 100% recall, no approximation
+- Scales to ~1M vectors on CPU comfortably
+- Used when the knowledge base is small (< 100k chunks)
+
+  Term='IndexFlatIP' | global_idx=74 chunk_id=15 src=03_vector_embeddings.md words=77 tokens=139
+  Ranks -> dense(top50)=9, bm25(top50)=38, fused(top50)=14, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+**IndexFlatIP / IndexFlatL2 (Exact Search)** - Brute-force comparison against all vectors - 100% recall, no approximation - Scales to ~1M vectors on CPU comfortably - Used when the knowledge base is small (< 100k chunks) **IndexIVFFlat (Inverted File Index)**
+- Clusters vectors into `nlist` Voronoi cells
+- At query time, only `nprobe` cells are searched
+- O(nprobe × cluster_size) instead of O(n)
+- Tradeoff: recall drops slightly (tunable with nprobe)
+- 10-100x faster than brute-force at scale
+
+  Term='IndexFlatIP' | global_idx=78 chunk_id=19 src=03_vector_embeddings.md words=30 tokens=84
+  Ranks -> dense(top50)=7, bm25(top50)=30, fused(top50)=8, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+### Choosing an Index For < 10k chunks: `IndexFlatIP` (exact, fast enough)
+For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20
+For > 1M chunks or memory-constrained: `IndexIVFPQ`
+For latency-critical serving: `IndexHNSW`
+
+  Term='IndexFlatIP' | global_idx=79 chunk_id=20 src=03_vector_embeddings.md words=31 tokens=88
+  Ranks -> dense(top50)=8, bm25(top50)=ABSENT_FROM_TOP_50, fused(top50)=29, fused(prod k=5)=ABSENT_FROM_PROD_FUSED
+  Full text:
+For < 10k chunks: `IndexFlatIP` (exact, fast enough) For 10k–1M chunks: `IndexIVFFlat` with nlist=sqrt(n), nprobe=10-20 For > 1M chunks or memory-constrained: `IndexIVFPQ` For latency-critical serving: `IndexHNSW` ## BM25 (Best Match 25)
+
+Saved -> results\phase2_kb_search.json
+
+================================================================================
+PHASE 3: CHUNK INSPECTION & TOKEN LENGTH DISTRIBUTION
+================================================================================
+
+Chunks around 'Limitations of LLMs' in 01_transformers_and_llms.md (chunk_id 21..23):
+
+  --- chunk_id=21 | words=44 | tokens=73 | chars=372 ---
+## Emergent Capabilities At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically.
+
+  --- chunk_id=22 | words=45 | tokens=74 | chars=370 ---
+At sufficient scale, LLMs exhibit emergent capabilities — abilities not present in smaller models. These include few-shot in-context learning, chain-of-thought reasoning, code generation, and mathematical problem solving. Emergent capabilities arise unpredictably at certain parameter-count thresholds, which is not fully understood theoretically. ## Limitations of LLMs
+
+  --- chunk_id=23 | words=87 | tokens=149 | chars=639 ---
+## Limitations of LLMs - **Hallucination:** LLMs can generate plausible but factually incorrect content, especially for specific facts, dates, citations, and numerical reasoning.
+- **Knowledge cutoff:** Training data has a cutoff date; models lack awareness of events after that date without retrieval augmentation.
+- **Context window limits:** Cannot process documents longer than the context window in a single pass.
+- **Reasoning limits:** Struggle with multi-step mathematical reasoning without chain-of-thought scaffolding.
+- **Bias:** Trained on human-generated text, LLMs reflect and can amplify societal biases present in the data.
+
+Token length distribution across whole index:
+  total_chunks: 185
+  model_max_seq_length: 256
+  token_min: 5
+  token_max: 191
+  token_mean: 77.72
+  token_median_p50: 73
+  token_p90: 133
+  token_p95: 145
+  word_min: 3
+  word_max: 106
+  word_mean: 44.45
+  exceeding_max_seq_length_count: 0
+  exceeding_max_seq_length_pct: 0.0
+  buckets: {'<=64': 76, '65-128': 88, '129-192': 21, '193-256': 0, '>256': 0}
+
+Saved -> results\phase3_chunk_inspection.json

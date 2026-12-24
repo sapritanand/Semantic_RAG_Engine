@@ -1,0 +1,390 @@
+{
+  "question_num": 1,
+  "label": "good",
+  "question": "What are the three phases of a RAG pipeline?",
+  "top_raw_dense_score": 0.857892,
+  "domain_threshold": 0.28,
+  "dense_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.857892,
+      "word_count": 11,
+      "token_count": 15,
+      "preview_200": "## RAG Pipeline Components A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.542743,
+      "word_count": 39,
+      "token_count": 57,
+      "preview_200": "A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.520527,
+      "word_count": 8,
+      "token_count": 16,
+      "preview_200": "# Retrieval-Augmented Generation (RAG) ## What is RAG?"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 4,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.42348,
+      "word_count": 42,
+      "token_count": 71,
+      "preview_200": "RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses i"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 33,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.377952,
+      "word_count": 21,
+      "token_count": 32,
+      "preview_200": "For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. ## Common RAG Failure Modes"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.346132,
+      "word_count": 5,
+      "token_count": 13,
+      "preview_200": "## RAG-Specific Evaluation ### Metrics"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 20,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.342336,
+      "word_count": 64,
+      "token_count": 106,
+      "preview_200": "RAGAS is an open-source framework for reference-free RAG evaluation. It uses LLMs themselves to evaluate RAG system outputs. Metrics include faithfulness, answer relevance, context precision, context "
+    },
+    {
+      "rank": 8,
+      "chunk_id": 2,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.335529,
+      "word_count": 50,
+      "token_count": 75,
+      "preview_200": "## What is RAG? Retrieval-Augmented Generation (RAG) is a technique that enhances LLM responses by retrieving relevant documents from an external knowledge base and injecting them into the model's con"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 22,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.329524,
+      "word_count": 22,
+      "token_count": 32,
+      "preview_200": "### Hallucination Detection Hallucination is when a model generates content not supported by the provided context or factual knowledge. In RAG systems:"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 18,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.326722,
+      "word_count": 25,
+      "token_count": 38,
+      "preview_200": "**Answer Relevance:** Does the answer actually address the question asked? A faithful answer might not be relevant if it discusses tangential context. ### RAGAS Framework"
+    }
+  ],
+  "bm25_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 9.461299,
+      "word_count": 11,
+      "token_count": 15,
+      "preview_200": "## RAG Pipeline Components A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 8.299058,
+      "word_count": 39,
+      "token_count": 57,
+      "preview_200": "A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 15,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 7.026827,
+      "word_count": 37,
+      "token_count": 53,
+      "preview_200": "**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 6.662133,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 6.537171,
+      "word_count": 18,
+      "token_count": 30,
+      "preview_200": "### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+    },
+    {
+      "rank": 6,
+      "chunk_id": 30,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 6.001867,
+      "word_count": 28,
+      "token_count": 47,
+      "preview_200": "**Self-RAG:** The LLM decides whether to retrieve at all, what to retrieve, and whether retrieved content is relevant. More compute-intensive but reduces unnecessary retrieval. ## RAG vs Fine-tuning"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 2,
+      "source": "04_prompt_engineering.md",
+      "score": 5.311885,
+      "word_count": 48,
+      "token_count": 63,
+      "preview_200": "## What is Prompt Engineering? Prompt engineering is the practice of designing and optimising the natural language instructions given to a large language model to reliably elicit desired outputs. Sinc"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 23,
+      "source": "04_prompt_engineering.md",
+      "score": 5.11236,
+      "word_count": 93,
+      "token_count": 122,
+      "preview_200": "Best practices for system prompts: 1. Define the model's persona and expertise 2. State what the model should and should not do 3. Specify response format and length expectations 4. Provide context ab"
+    },
+    {
+      "rank": 9,
+      "chunk_id": 16,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 4.898815,
+      "word_count": 49,
+      "token_count": 69,
+      "preview_200": "**Context Recall:** What fraction of relevant information needed to answer the query is present in the retrieved chunks? Measures retrieval recall. **Faithfulness:** Is every claim in the generated an"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 1,
+      "source": "03_vector_embeddings.md",
+      "score": 4.776387,
+      "word_count": 11,
+      "token_count": 21,
+      "preview_200": "# Vector Embeddings and Similarity Search ## What are Vector Embeddings?"
+    }
+  ],
+  "fused_production_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 1.0,
+      "word_count": 11,
+      "token_count": 15,
+      "preview_200": "## RAG Pipeline Components A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.983871,
+      "word_count": 39,
+      "token_count": 57,
+      "preview_200": "A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.484127,
+      "word_count": 8,
+      "token_count": 16,
+      "preview_200": "# Retrieval-Augmented Generation (RAG) ## What is RAG?"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 15,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.484127,
+      "word_count": 37,
+      "token_count": 53,
+      "preview_200": "**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 4,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 42,
+      "token_count": 71,
+      "preview_200": "RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses i"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.476562,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 33,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.469231,
+      "word_count": 21,
+      "token_count": 32,
+      "preview_200": "For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. ## Common RAG Failure Modes"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.469231,
+      "word_count": 18,
+      "token_count": 30,
+      "preview_200": "### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+    }
+  ],
+  "fused_from_top10_inputs_top10": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 1.0,
+      "word_count": 11,
+      "token_count": 15,
+      "preview_200": "## RAG Pipeline Components A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.983871,
+      "word_count": 39,
+      "token_count": 57,
+      "preview_200": "A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is don"
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.484127,
+      "word_count": 8,
+      "token_count": 16,
+      "preview_200": "# Retrieval-Augmented Generation (RAG) ## What is RAG?"
+    },
+    {
+      "rank": 4,
+      "chunk_id": 15,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.484127,
+      "word_count": 37,
+      "token_count": 53,
+      "preview_200": "**Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision. **Context Recall:** What fraction of relevant information needed to answer th"
+    },
+    {
+      "rank": 5,
+      "chunk_id": 4,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.476562,
+      "word_count": 42,
+      "token_count": 71,
+      "preview_200": "RAG addresses two fundamental LLM limitations: knowledge cutoff (models can't know facts after training) and hallucination (models fabricate facts not in their training data). By grounding responses i"
+    },
+    {
+      "rank": 6,
+      "chunk_id": 5,
+      "source": "01_transformers_and_llms.md",
+      "score": 0.476562,
+      "word_count": 76,
+      "token_count": 105,
+      "preview_200": "## Self-Attention Mechanism Self-attention computes three vectors for each token: Query (Q), Key (K), and Value (V). The attention score between two tokens is computed as the dot product of Q and K, s"
+    },
+    {
+      "rank": 7,
+      "chunk_id": 33,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.469231,
+      "word_count": 21,
+      "token_count": 32,
+      "preview_200": "For domain-specific factual Q&A over a changing knowledge base, RAG is almost always preferred over fine-tuning. ## Common RAG Failure Modes"
+    },
+    {
+      "rank": 8,
+      "chunk_id": 14,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.469231,
+      "word_count": 18,
+      "token_count": 30,
+      "preview_200": "### Metrics **Context Precision:** What fraction of retrieved chunks are actually relevant to the query? Measures retrieval precision."
+    },
+    {
+      "rank": 9,
+      "chunk_id": 13,
+      "source": "05_llm_evaluation_and_benchmarks.md",
+      "score": 0.462121,
+      "word_count": 5,
+      "token_count": 13,
+      "preview_200": "## RAG-Specific Evaluation ### Metrics"
+    },
+    {
+      "rank": 10,
+      "chunk_id": 30,
+      "source": "02_retrieval_augmented_generation.md",
+      "score": 0.462121,
+      "word_count": 28,
+      "token_count": 47,
+      "preview_200": "**Self-RAG:** The LLM decides whether to retrieve at all, what to retrieve, and whether retrieved content is relevant. More compute-intensive but reduces unnecessary retrieval. ## RAG vs Fine-tuning"
+    }
+  ],
+  "final_chunks_passed_to_llm": [
+    {
+      "rank": 1,
+      "chunk_id": 5,
+      "source": "02_retrieval_augmented_generation.md",
+      "norm_rrf_score": 1.0,
+      "word_count": 11,
+      "token_count": 15,
+      "full_text": "## RAG Pipeline Components A typical RAG pipeline has three phases:"
+    },
+    {
+      "rank": 2,
+      "chunk_id": 6,
+      "source": "02_retrieval_augmented_generation.md",
+      "norm_rrf_score": 0.983871,
+      "word_count": 39,
+      "token_count": 57,
+      "full_text": "A typical RAG pipeline has three phases: ### 1. Indexing (Offline)\nDocuments are loaded, chunked into smaller pieces, embedded into vector representations, and stored in a vector database. This is done once (or when the knowledge base is updated)."
+    },
+    {
+      "rank": 3,
+      "chunk_id": 1,
+      "source": "02_retrieval_augmented_generation.md",
+      "norm_rrf_score": 0.484127,
+      "word_count": 8,
+      "token_count": 16,
+      "full_text": "# Retrieval-Augmented Generation (RAG) ## What is RAG?"
+    }
+  ],
+  "answer": "The three phases of a RAG pipeline are: 1. Indexing (Offline), 2. Retrieval, and 3. Generation. (Source: 02_retrieval_augmented_generation.md)",
+  "model_used": "openai/gpt-4o-mini",
+  "routing_tier": "fast",
+  "rejected": false
+}

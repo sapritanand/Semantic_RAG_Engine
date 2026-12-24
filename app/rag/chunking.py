@@ -71,6 +71,22 @@ def _sub_chunk(paragraph: str, chunk_size: int, overlap: int) -> List[str]:
     return chunks
 
 
+_HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$")
+
+
+def _update_heading_stack(heading_stack: dict[int, str], line: str) -> bool:
+    """Update active heading hierarchy if `line` is a Markdown heading."""
+    match = _HEADING_RE.match(line.strip())
+    if not match:
+        return False
+    level = len(match.group(1))
+    title = match.group(2).strip()
+    heading_stack[level] = title
+    for deeper in [lvl for lvl in heading_stack if lvl > level]:
+        del heading_stack[deeper]
+    return True
+
+
 def chunk_document(
     text: str,
     source: str,
@@ -87,26 +103,39 @@ def chunk_document(
     chunk_size : max words per chunk
     overlap    : words of context carried into the next chunk
     """
-    # Strip markdown headers to avoid them dominating embeddings
     paragraphs = re.split(r"\n\s*\n", text.strip())
-    raw_chunks: List[str] = []
+    raw_items: List[tuple[str, str]] = []
+    heading_stack: dict[int, str] = {}
 
     for para in paragraphs:
         para = para.strip()
         if not para:
             continue
-        if _words(para) <= chunk_size:
-            raw_chunks.append(para)
-        else:
-            raw_chunks.extend(_sub_chunk(para, chunk_size, overlap))
+        lines = para.splitlines()
+        if _update_heading_stack(heading_stack, lines[0]):
+            para = "\n".join(lines[1:]).strip()
+            if not para:
+                continue
 
-    # Apply inter-paragraph overlap: prepend tail of previous chunk
+        heading_prefix = " > ".join(
+            heading_stack[lvl] for lvl in sorted(heading_stack)
+        )
+        if _words(para) <= chunk_size:
+            raw_items.append((heading_prefix, para))
+        else:
+            for sub in _sub_chunk(para, chunk_size, overlap):
+                raw_items.append((heading_prefix, sub))
+
+    # Apply inter-paragraph overlap and prepend active heading context
     final_chunks: List[str] = []
-    for i, chunk in enumerate(raw_chunks):
+    for i, (heading, body) in enumerate(raw_items):
+        chunk_text = body
         if i > 0 and overlap > 0:
-            tail = " ".join(raw_chunks[i - 1].split()[-overlap:])
-            chunk = tail + " " + chunk
-        final_chunks.append(chunk.strip())
+            tail = " ".join(raw_items[i - 1][1].split()[-overlap:])
+            chunk_text = tail + " " + chunk_text
+        if heading:
+            chunk_text = f"{heading}\n{chunk_text}"
+        final_chunks.append(chunk_text.strip())
 
     return [
         Chunk(
